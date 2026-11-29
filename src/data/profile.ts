@@ -185,10 +185,9 @@ export const experience: Entry[] = [
     org: "IIEE-CSC SPC Chapter, St. Peter's College",
     dates: 'AY 2025 – 2027',
     bullets: [
-      'Secured a partnership with Macapagal Review and Training Center, coordinating a review program orientation for 200+ EE students during the department general assembly.',
-      'Organized hardware interfacing workshops for 200+ student participants, managing logistics and event execution.',
-      "Led the chapter's publicity and social media operations, producing pubmats and tarpaulins for every chapter event.",
-      "Designed the chapter's new logo, establishing a consistent visual identity across its publications.",
+      "Secured a partnership with Macapagal Review and Training Center, bringing a licensure exam review orientation to the department's 200+ EE students at the general assembly.",
+      'Spearheaded hands-on hardware interfacing workshops for EE students, leading planning, logistics, and execution from proposal to delivery.',
+      "Built the chapter's visual identity by designing its new logo, and led publicity and social media, producing pubmats and tarpaulins for every chapter event.",
     ],
   },
   {
@@ -197,11 +196,9 @@ export const experience: Entry[] = [
     org: 'Barangay Acmac, Iligan City',
     dates: 'Oct 2023 – Present',
     bullets: [
-      'Monitored approximately PHP 1,200,000 in youth council funds and program expenditures serving around 600 youth constituents.',
-      'Initiated a job fair forum under the Committee on Economic Empowerment to connect local youth with employment opportunities.',
-      'Implemented youth programs, including financial assistance for selected high school and college students, study kits and meals for MSU-SASE takers, and fiesta sports activities.',
-      'Arranged venues, logistics, and supplies for barangay youth assemblies and outreach activities.',
-      'Reviewed project proposals and purchase requests to keep spending practical and focused on youth needs.',
+      'Chaired multiple SK committees, including the Committee on Economic Empowerment, where I initiated and organized a job fair forum with an invited resource speaker to connect local youth with employment opportunities.',
+      'Monitored a PHP 1.2M annual youth council fund serving about 600 youth constituents, reviewing project proposals and procurement requests for cost-efficiency.',
+      'Led end-to-end delivery of youth programs, from proposal and budgeting to procurement and execution, including financial assistance for high school and college students and study kits and meals for MSU-SASE examinees.',
     ],
   },
 ];
