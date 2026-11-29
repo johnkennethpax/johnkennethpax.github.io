@@ -1,0 +1,91 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=0.65in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+\titleformat{\section}{\large}{}{0em}{}[\titlerule]
+\titlespacing*{\section}{0pt}{9pt}{4pt}
+\setlist[itemize]{leftmargin=1.3em,itemsep=1.5pt,topsep=2pt,parsep=0pt}
+
+% \entry{Bold title}{Regular detail}{Right-aligned date}
+\newcommand{\entry}[3]{\noindent\textbf{#1}, #2 \hfill #3\par\vspace{1pt}}
+
+\begin{document}
+
+% ---------- HEADER ----------
+\begin{center}
+{\Huge John Kenneth S. Paco, SO2}\\[4pt]
++63 909 647 3659 $\,|\,$
+\href{mailto:johnkennethpax@gmail.com}{johnkennethpax@gmail.com} $\,|\,$
+\href{https://linkedin.com/in/johnkennethpaco}{linkedin.com/in/johnkennethpaco} $\,|\,$
+Iligan City, Philippines
+\end{center}
+
+% ---------- EDUCATION ----------
+\section{Education}
+\entry{Bachelor of Science in Electrical Engineering}{St. Peter's College, Iligan City}{2024 -- 2027 (Expected)}
+\hspace*{1.3em}\textbf{Awards:} Quizzer, 39th Regional Quiz Show, 21st IIEE RSCON \hfill Oct 2026\par
+\hspace*{1.3em}\phantom{\textbf{Awards:} }Second Runner-up, 24th Regional Math Wizard, 20th IIEE RSCON \hfill Oct 2025\par
+\vspace{3pt}
+\entry{Electronics Engineering (Transferred)}{Mindanao State University -- Iligan Institute of Technology}{2022 -- 2024}
+
+% ---------- PROJECTS ----------
+\section{Projects}
+\entry{Acoustic Event Detection for Illegal Logging Prevention}{Undergraduate Thesis}{2026 -- Present}
+\begin{itemize}
+  \item Led hardware design, firmware, and system integration of an autonomous Raspberry Pi Pico (RP2040) sensor node, adding external voltage regulation to reduce electrical noise during audio acquisition.
+  \item Applied Fast Fourier Transform (FFT) analysis on-device using the arduinoFFT library to isolate chainsaw frequency signatures within the microcontroller's memory limits.
+  \item Built a LoRa point-to-point wireless link for real-time alerts from an off-grid site in Barangay Mandulog, targeting a 1 km range.
+\end{itemize}
+
+% ---------- EXPERIENCE ----------
+% OJT PLACEHOLDER: replace Department Name, Company Name, City, and all three bullets with your real OJT work.
+\section{Experience}
+\entry{On-the-Job Trainee, Department Name}{Company Name, City}{2026 -- 2027}
+\begin{itemize}
+  \item Action verb, specific equipment or task, measurable result.
+  \item Action verb, specific equipment or task, measurable result.
+  \item Action verb, specific equipment or task, measurable result.
+\end{itemize}
+
+% ---------- LEADERSHIP ----------
+\section{Leadership}
+\entry{Vice President -- External and Technical}{IIEE-CSC SPC Chapter, St. Peter's College}{2025 -- Present}
+\begin{itemize}
+  \item Partnered with Macapagal Review and Training Center to deliver a review program orientation for the department's 200+ EE students at the general assembly.
+  \item Organized hardware interfacing workshops for EE students, managing scheduling, logistics, and on-site execution.
+  \item Led chapter publicity and social media, producing pubmats and tarpaulins for all chapter events, and designed the chapter's new logo.
+\end{itemize}
+
+\entry{SK Councilor and Budget Monitoring Officer}{Barangay Acmac, Iligan City}{2023 -- Present}
+\begin{itemize}
+  \item Chaired multiple SK committees, including the Committee on Economic Empowerment, where I initiated and organized a job fair forum with an invited resource speaker to connect local youth with employment opportunities.
+  \item Monitored a PHP 1.2M annual youth council fund serving about 600 youth constituents, reviewing project proposals and procurement requests for cost-efficiency.
+  \item Led end-to-end delivery of youth programs, from proposal and budgeting to procurement and execution, including financial assistance for high school and college students and study kits and meals for MSU-SASE examinees.
+\end{itemize}
+
+% ---------- SKILLS ----------
+\section{Skills}
+{\raggedright
+\textbf{Electrical and Hardware:} Circuit Assembly, Wiring, Soldering, Sensor Interfacing, Troubleshooting, Multimeter, Oscilloscope\\
+\textbf{Embedded Systems:} Arduino, Raspberry Pi Pico (RP2040), C++, I2C, SPI, UART, LoRa, FFT Signal Processing\\
+\textbf{Software and Tools:} Python, Git, QGIS, Microsoft Excel\par}
+
+% ---------- CERTIFICATIONS ----------
+\section{Certifications}
+\begin{itemize}
+  \item 40-Hour COSH Training with 2-Hour Training of Trainers, Serendipity MPC (DOLE-Accredited) \hfill Oct 2026
+  \item Procore Construction Management Professional Certificate, Procore Technologies \hfill Feb 2026
+  \item Become an Arduino Developer Learning Path, LinkedIn Learning \hfill Feb 2026
+  \item Excel for Engineering Professionals, LinkedIn Learning \hfill Jan 2026
+\end{itemize}
+
+\end{document}
