@@ -28,6 +28,18 @@ After changing CV content, regenerate the downloadable PDF (needs Playwright wit
 npm run build && npm run cv:pdf   # writes public/John-Kenneth-Paco-CV.pdf
 ```
 
+## Shareable copies (HTML file, A4 PDF, slides PDF)
+
+The site is the only source. To make the three files people can download or present from:
+
+```sh
+npm run build && npm run exports              # writes exports/ (git-ignored)
+npm run build && npm run exports -- <dir>     # or into another folder
+```
+
+This writes `John-Kenneth-Paco-Portfolio.html` (one self-contained file), `John-Kenneth-Paco-Portfolio.pdf` (A4)
+and `John-Kenneth-Paco-Slides.pdf` (16:9, built from `src/data/profile.ts`).
+
 ## Structure
 
 - `src/sections/`: About, Projects, Experience, Skills, Credentials
