@@ -54,8 +54,8 @@ export const about = {
 };
 
 export const education: Entry[] = [
-  { title: 'Bachelor of Science in Electrical Engineering', org: "St. Peter's College, Iligan City", dates: '2024 – Expected 2027' },
-  { title: 'Electronics Engineering (Transferred)', org: 'Mindanao State University – Iligan Institute of Technology', dates: '2022 – 2024' },
+  { title: 'BS Electrical Engineering', org: "St. Peter's College, Iligan City", dates: '2024 – Expected 2027' },
+  { title: 'BS Electronics Engineering (Transferred)', org: 'Mindanao State University – Iligan Institute of Technology', dates: '2022 – 2024' },
 ];
 
 // Power-systems coursework shown as compact project cards (Power Systems & Safety track).
