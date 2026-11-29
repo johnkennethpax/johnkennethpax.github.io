@@ -16,6 +16,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Install TeX Live
         run: |
@@ -33,7 +35,14 @@ jobs:
           path: dist/John_Kenneth_Paco_Resume.pdf
 
       - name: Commit PDF to branch
+        # Skip when the push already included an updated PDF (e.g. built locally).
         run: |
+          BEFORE="${{ github.event.before }}"
+          if [ -n "$BEFORE" ] && git cat-file -e "$BEFORE" 2>/dev/null \
+             && git diff --name-only "$BEFORE" "${{ github.sha }}" | grep -qx 'dist/John_Kenneth_Paco_Resume.pdf'; then
+            echo "PDF already updated in this push; nothing to commit."
+            exit 0
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add dist/John_Kenneth_Paco_Resume.pdf
