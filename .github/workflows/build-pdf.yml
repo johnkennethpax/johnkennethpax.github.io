@@ -3,7 +3,8 @@ name: Build resume PDF
 on:
   push:
     paths:
-      - "resume.tex"
+      - "src/**"
+      - "build.sh"
       - ".github/workflows/build-pdf.yml"
   workflow_dispatch:
 
@@ -16,21 +17,25 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Compile LaTeX
-        uses: xu-cheng/latex-action@v3
-        with:
-          root_file: resume.tex
+      - name: Install TeX Live
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq texlive-latex-base texlive-latex-recommended \
+            texlive-fonts-recommended texlive-latex-extra latexmk
+
+      - name: Build PDF
+        run: ./build.sh
 
       - name: Upload PDF artifact
         uses: actions/upload-artifact@v4
         with:
-          name: resume-pdf
-          path: resume.pdf
+          name: John_Kenneth_Paco_Resume
+          path: dist/John_Kenneth_Paco_Resume.pdf
 
       - name: Commit PDF to branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -f resume.pdf
-          git diff --cached --quiet || git commit -m "Build resume.pdf [skip ci]"
+          git add dist/John_Kenneth_Paco_Resume.pdf
+          git diff --cached --quiet || git commit -m "Build resume PDF [skip ci]"
           git push
