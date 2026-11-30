@@ -1,3 +1,5 @@
+% Set to 1 for the version with photo (needs photo.jpg next to this file).
+\providecommand{\withphoto}{0}
 \documentclass[10pt,a4paper]{article}
 \usepackage[margin=0.65in]{geometry}
 \usepackage[T1]{fontenc}
@@ -5,6 +7,8 @@
 \usepackage{enumitem}
 \usepackage{titlesec}
 \usepackage[hidelinks]{hyperref}
+\usepackage{graphicx}
+\graphicspath{{./}{src/}}
 \input{glyphtounicode}
 \pdfgentounicode=1
 \pagestyle{empty}
@@ -21,6 +25,19 @@
 \begin{document}
 
 % ---------- HEADER ----------
+\if\withphoto1
+\noindent
+\begin{minipage}[c]{1.15in}
+  \includegraphics[width=1.15in]{photo.jpg}
+\end{minipage}\hspace{0.2in}%
+\begin{minipage}[c]{\dimexpr\linewidth-1.35in\relax}
+  {\Huge John Kenneth S. Paco, SO2}\\[6pt]
+  +63 909 647 3659 $\,|\,$
+  \href{mailto:johnkennethpax@gmail.com}{johnkennethpax@gmail.com}\\[2pt]
+  \href{https://linkedin.com/in/johnkennethpaco}{linkedin.com/in/johnkennethpaco} $\,|\,$
+  Iligan City, Philippines
+\end{minipage}
+\else
 \begin{center}
 {\Huge John Kenneth S. Paco, SO2}\\[4pt]
 +63 909 647 3659 $\,|\,$
@@ -28,6 +45,7 @@
 \href{https://linkedin.com/in/johnkennethpaco}{linkedin.com/in/johnkennethpaco} $\,|\,$
 Iligan City, Philippines
 \end{center}
+\fi
 
 % ---------- EDUCATION ----------
 \section{Education}

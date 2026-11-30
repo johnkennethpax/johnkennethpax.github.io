@@ -32,19 +32,19 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: John_Kenneth_Paco_Resume
-          path: dist/John_Kenneth_Paco_Resume.pdf
+          path: dist/*.pdf
 
       - name: Commit PDF to branch
-        # Skip when the push already included an updated PDF (e.g. built locally).
+        # Skip when the push already included updated PDFs (e.g. built locally).
         run: |
           BEFORE="${{ github.event.before }}"
           if [ -n "$BEFORE" ] && git cat-file -e "$BEFORE" 2>/dev/null \
-             && git diff --name-only "$BEFORE" "${{ github.sha }}" | grep -qx 'dist/John_Kenneth_Paco_Resume.pdf'; then
+             && git diff --name-only "$BEFORE" "${{ github.sha }}" | grep -q '^dist/.*\.pdf$'; then
             echo "PDF already updated in this push; nothing to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add dist/John_Kenneth_Paco_Resume.pdf
+          git add dist/*.pdf
           git diff --cached --quiet || git commit -m "Build resume PDF [skip ci]"
           git push

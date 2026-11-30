@@ -1,11 +1,14 @@
 #!/usr/bin/env bash
-# Builds dist/John_Kenneth_Paco_Resume.pdf from src/resume.tex.
+# Builds both resume versions from src/resume.tex into dist/.
 # Requires TeX Live (pdflatex + latexmk).
 set -euo pipefail
 cd "$(dirname "$0")"
-NAME="John_Kenneth_Paco_Resume"
-latexmk -pdf -interaction=nonstopmode -halt-on-error \
-  -outdir=build -jobname="$NAME" src/resume.tex
 mkdir -p dist
-cp "build/$NAME.pdf" "dist/$NAME.pdf"
-echo "Built dist/$NAME.pdf"
+build() {  # $1 = output name, $2 = withphoto flag (0/1)
+  latexmk -pdf -interaction=nonstopmode -halt-on-error \
+    -outdir=build -jobname="$1" -usepretex="\def\withphoto{$2}" src/resume.tex
+  cp "build/$1.pdf" "dist/$1.pdf"
+  echo "Built dist/$1.pdf"
+}
+build John_Kenneth_Paco_Resume 0
+build John_Kenneth_Paco_Resume_Photo 1
