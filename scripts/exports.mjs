@@ -114,6 +114,7 @@ await page.addStyleTag({ content: `
   img { filter: none !important; }
   .scroll-progress { display: none !important; }
   [data-reveal], .dim-item { opacity: 1 !important; transform: none !important; transition: none !important; }
+  a[target="_blank"] > .arrow-shift { display: none !important; }
 ` });
 await page.waitForTimeout(300);
 await page.pdf({ path: out('John-Kenneth-Paco-Portfolio.pdf'), format: 'A4', printBackground: true, scale: 0.82, margin: { top: '12mm', bottom: '12mm', left: '10mm', right: '10mm' } });
