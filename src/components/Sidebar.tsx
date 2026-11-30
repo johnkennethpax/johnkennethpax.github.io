@@ -6,6 +6,7 @@ import { GithubIcon, LinkedinIcon } from './BrandIcons';
 import { Emblem } from './Emblem';
 import { ThemeToggle } from './ThemeToggle';
 import { CopyEmail } from './CopyEmail';
+import { Scramble } from './Scramble';
 
 const iconBtn =
   'group inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-hairline px-3 text-sm text-ash transition-colors duration-200 hover:border-strong hover:text-fg lg:w-9 lg:px-0';
@@ -28,9 +29,10 @@ export function AvailabilityBadge() {
   return (
     <span className="inline-flex items-center gap-2 rounded-full border border-hairline px-3 py-1.5 font-mono text-xs uppercase tracking-[0.08em] text-fg">
       <span className="relative flex h-2 w-2" aria-hidden="true">
+        <span className="avail-ping absolute inline-flex h-full w-full rounded-full bg-fg" />
         <span className="relative inline-flex h-2 w-2 rounded-full bg-fg" />
       </span>
-      {profile.availability}
+      <span><Scramble text={profile.availability} delay={250} /></span>
     </span>
   );
 }
@@ -59,7 +61,7 @@ export function Sidebar({ active }: { active: string }) {
       <div>
         <div className="no-print relative z-10 -mb-10 flex items-center justify-end gap-3 lg:mb-0 lg:justify-between">
           <a href="#about" className="hidden min-w-0 items-center gap-2.5 font-mono text-xs uppercase tracking-[0.06em] text-ash hover:text-fg lg:inline-flex">
-            <Emblem className="h-7 w-7 shrink-0" /> <span className="truncate">Ken Paco <span className="text-smoke">|</span> Electrical Engineering</span>
+            <Emblem className="h-7 w-7 shrink-0" /> <span className="truncate"><Scramble text="Ken Paco" /> <span className="text-smoke">|</span> <Scramble text="Electrical Engineering" delay={120} /></span>
           </a>
           <ThemeToggle />
         </div>

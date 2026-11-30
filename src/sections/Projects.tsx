@@ -7,12 +7,14 @@ import { PipelineDiagram } from '../components/PipelineDiagram';
 import { Section } from '../components/Section';
 import { SpotlightCard } from '../components/SpotlightCard';
 import { ZoomImage } from '../components/Lightbox';
+import { InspectButton, useInspector } from '../components/Inspector';
 
 const H4 = ({ children }: { children: string }) => <h4 className="text-base font-bold text-fg">{children}</h4>;
 
 function ThesisCard() {
+  const inspect = useInspector();
   return (
-    <SpotlightCard>
+    <SpotlightCard tilt onActivate={() => inspect({ kind: 'thesis' })}>
       <ZoomImage
         src={thesis.cover.src}
         srcSet={thesis.cover.srcSet}
@@ -26,11 +28,14 @@ function ThesisCard() {
         fetchPriority="high"
       />
       <div className="p-6 sm:p-8">
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="rounded-full border border-fg px-2.5 font-mono text-xs uppercase leading-6 tracking-wider text-fg">
-            {thesis.status}
-          </span>
-          <span className="meta">{thesis.role}</span>
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="rounded-full border border-fg px-2.5 font-mono text-xs uppercase leading-6 tracking-wider text-fg">
+              {thesis.status}
+            </span>
+            <span className="meta">{thesis.role}</span>
+          </div>
+          <InspectButton target={{ kind: 'thesis' }} label="thesis project" />
         </div>
         <p className="label mt-5 text-fg">{thesis.systemName}</p>
         <h3 className="mt-2 text-2xl font-bold leading-snug tracking-tight text-fg">{thesis.title}</h3>
@@ -174,13 +179,17 @@ function ThesisCard() {
   );
 }
 
-function CourseworkCard({ item }: { item: (typeof coursework)[number] }) {
+function CourseworkCard({ item, index }: { item: (typeof coursework)[number]; index: number }) {
+  const inspect = useInspector();
   return (
-    <SpotlightCard className="dim-item h-full">
+    <SpotlightCard tilt onActivate={() => inspect({ kind: 'coursework', index })} className="dim-item h-full">
       <div className="p-6">
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="rounded-full border border-hairline px-2.5 font-mono text-xs uppercase leading-6 tracking-wider text-ash">Coursework</span>
-          <span className="meta">{item.course}</span>
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="rounded-full border border-hairline px-2.5 font-mono text-xs uppercase leading-6 tracking-wider text-ash">Coursework</span>
+            <span className="meta">{item.course}</span>
+          </div>
+          <InspectButton target={{ kind: 'coursework', index }} label={item.title} />
         </div>
         <h3 className="mt-3 text-lg font-bold leading-snug text-fg">{item.title}</h3>
         <p className="mt-2 text-sm leading-relaxed text-ash">{item.detail}</p>
@@ -233,7 +242,7 @@ export function Projects() {
               <div className="dim-group grid gap-4 xl:grid-cols-2">
                 {coursework.map((c, i) => (
                   <Reveal key={c.title} delay={i * 0.06} className={i === 0 && coursework.length % 2 === 1 ? 'xl:col-span-2' : ''}>
-                    <CourseworkCard item={c} />
+                    <CourseworkCard item={c} index={i} />
                   </Reveal>
                 ))}
               </div>
