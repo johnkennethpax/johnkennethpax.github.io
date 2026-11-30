@@ -57,11 +57,11 @@ Iligan City, Philippines
 
 % ---------- PROJECTS ----------
 \section{Projects}
-\entry{Acoustic Event Detection for Illegal Logging Prevention}{Undergraduate Thesis}{2026 -- Present}
+\entry{Edge-Based Real-Time Acoustic Event Detection for Illegal Logging Prevention}{Undergraduate Thesis}{2026 -- Present}
 \begin{itemize}
-  \item Led hardware design, firmware, and system integration of an autonomous Raspberry Pi Pico (RP2040) sensor node, adding external voltage regulation to reduce electrical noise during audio acquisition.
-  \item Applied Fast Fourier Transform (FFT) analysis on-device using the arduinoFFT library to isolate chainsaw frequency signatures within the microcontroller's memory limits.
-  \item Built a LoRa point-to-point wireless link for real-time alerts from an off-grid site in Barangay Mandulog, targeting a 1 km range.
+  \item Led a three-member team, handling hardware design, firmware, and system integration of a Raspberry Pi Pico (RP2040) sensor node that detects chainsaw sounds on the device.
+  \item Deployed an Edge Impulse int8 CNN on MFE features of 16 kHz audio that classifies chainsaw, noise, and unknown sounds, scoring 98.99\% on held-out test clips; field validation is in progress.
+  \item Built a LoRa point-to-point alert link (SX1276, 923 MHz) to a receiver and a browser dashboard (AI-assisted development).
 \end{itemize}
 
 % ---------- EXPERIENCE ----------
@@ -94,7 +94,8 @@ Iligan City, Philippines
 \section{Skills}
 {\raggedright
 \textbf{Electrical and Hardware:} Circuit Assembly, Wiring, Soldering, Sensor Interfacing, Troubleshooting, Multimeter, Oscilloscope\\
-\textbf{Embedded Systems:} Arduino, Raspberry Pi Pico (RP2040), C++, I2C, SPI, UART, LoRa, FFT Signal Processing\\
+\textbf{Embedded Systems:} Arduino, Raspberry Pi Pico (RP2040), C++, I2C, SPI, UART, LoRa\\
+\textbf{Signal Processing and ML:} Edge Impulse, TinyML (int8 CNN), MFE Audio Features\\
 \textbf{Software and Tools:} Python, Git, QGIS, Microsoft Excel\par}
 
 % ---------- CERTIFICATIONS ----------

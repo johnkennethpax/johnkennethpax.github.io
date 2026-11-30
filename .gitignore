@@ -4,3 +4,4 @@ dist/
 *.local
 dist-ssr/
 exports/
+!resume-latex/dist/

@@ -76,7 +76,7 @@ function Horizontal() {
   const txEnd = xs[3] + bw;
   return (
     <svg viewBox="0 0 1000 260" className="h-auto w-full" role="img" aria-labelledby="pipe-h-title">
-      <title id="pipe-h-title">Signal flow: microphone and ADC, RP2040 DMA buffer with FFT and MFE features, TinyML int8 CNN classifier, 923 MHz LoRa point-to-point, base station.</title>
+      <title id="pipe-h-title">Signal flow: microphone and ADC, RP2040 16 kHz sampling with MFE features, TinyML int8 CNN classifier, 923 MHz LoRa point-to-point, base station with Web Serial dashboard.</title>
       <rect width="1000" height="260" rx="14" className="fill-surface" />
       {/* group brackets */}
       <path d={roughLine(r, x0, 58, txEnd, 58, 1.2)} {...STROKE} className="stroke-smoke" strokeWidth={1.2} strokeDasharray="6 6" />
@@ -106,7 +106,7 @@ function Vertical() {
   const ys = BLOCKS.map((_, i) => y0 + i * (bh + gap));
   return (
     <svg viewBox="0 0 360 640" className="h-auto w-full" role="img" aria-labelledby="pipe-v-title">
-      <title id="pipe-v-title">Signal flow: microphone and ADC, RP2040 DMA buffer with FFT and MFE features, TinyML int8 CNN classifier, 923 MHz LoRa point-to-point, base station.</title>
+      <title id="pipe-v-title">Signal flow: microphone and ADC, RP2040 16 kHz sampling with MFE features, TinyML int8 CNN classifier, 923 MHz LoRa point-to-point, base station with Web Serial dashboard.</title>
       <rect width="360" height="640" rx="14" className="fill-surface" />
       <text x={x0} y={38} className="fill-ash font-mono text-[11px] tracking-[0.2em]">TRANSMITTER NODE</text>
       <path d={roughLine(r, 36, y0, 36, ys[3] + bh, 1.2)} {...STROKE} className="stroke-smoke" strokeWidth={1.2} strokeDasharray="6 6" />
