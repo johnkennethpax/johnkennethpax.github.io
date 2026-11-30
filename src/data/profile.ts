@@ -84,20 +84,20 @@ export const coursework: { title: string; course: string; detail: string; tags: 
 export const thesis = {
   track: 'embedded' as Track,
   // High-contrast callouts on the card. Verified design facts only (no unmeasured performance numbers).
-  callouts: ['923 MHz LoRa P2P', 'int8 CNN · 3 classes', 'DMA audio sampling', '18650 off-grid power'],
+  callouts: ['923 MHz LoRa P2P', 'int8 CNN · 3 classes', '16 kHz on-device audio', '18650 off-grid power'],
   // System-level reasoning behind the design. Performance has not been measured yet.
   decisions: [
     {
       title: 'Classify on the node, send only the result',
-      text: 'LoRa carries small, low-rate payloads, so streaming raw audio is not practical. Running the int8 CNN on the RP2040 means the radio only transmits a short alert.',
+      text: 'LoRa carries small, low-rate payloads, so streaming raw audio is not practical. Running the int8 CNN on the RP2040 means the radio only transmits a short alert. Edge Impulse estimates the model at 19.8 KB RAM and 31.4 KB flash on the RP2040.',
     },
     {
       title: 'LoRa point-to-point instead of LoRaWAN',
       text: 'P2P needs no gateway, network server, or internet at the site. A second Pico with an SX1276 acts as the base station and connects to a laptop over USB.',
     },
     {
-      title: 'DMA for audio capture',
-      text: 'The ADC fills the sample buffer through DMA without CPU involvement, leaving the core free to compute FFT/MFE features and run inference.',
+      title: 'Two consecutive hits before an alert',
+      text: 'The model gives a new result every 250 ms. An alert goes out only when the chainsaw score is 0.80 or higher on two results in a row, followed by a 5 s cooldown, so one noisy window does not trigger it.',
     },
     {
       title: 'Battery-first power path',
@@ -108,45 +108,47 @@ export const thesis = {
   // Signal flow shown in the pipeline diagram. The mic is a GY-MAX4466 electret module (not MEMS).
   signalFlow: [
     { title: 'Mic / ADC', sub: 'MAX4466 → GP26' },
-    { title: 'DMA Buffer', sub: 'RP2040 · FFT → MFE' },
+    { title: 'RP2040 Sampling', sub: '16 kHz · MFE features' },
     { title: 'TinyML Classifier', sub: 'int8 CNN · 3 classes', emphasis: true },
     { title: 'LoRa 923 MHz', sub: 'SX1276 · P2P' },
-    { title: 'Base Station', sub: 'Pico + laptop (USB)' },
+    { title: 'Base Station', sub: 'Pico + dashboard' },
   ],
   // Datasheet rows on the thesis card. basis: 'spec' (design choice), 'target' (design goal, not yet
   // tested), 'measured', or 'pending'. Replace the 'pending' row with real numbers after field testing.
   metrics: [
     { label: 'MCU', value: 'RP2040 (Raspberry Pi Pico)', basis: 'spec' },
     { label: 'Classifier', value: 'int8 CNN · chainsaw / noise / unknown', basis: 'spec' },
-    { label: 'Radio', value: 'SX1276 LoRa P2P · 923 MHz', basis: 'spec' },
+    { label: 'Sampling', value: '16 kHz · 12-bit ADC · 1 s window', basis: 'spec' },
+    { label: 'Radio', value: 'SX1276 LoRa P2P · 923 MHz · SF9', basis: 'spec' },
+    { label: 'Model test accuracy', value: '98.99% on held-out clips from the training sessions (no rain clips)', basis: 'measured' },
     { label: 'Power', value: '18650 Li-ion · TP4056 USB-C', basis: 'spec' },
     { label: 'Detection radius', value: '80–150 m per node', basis: 'target' },
     { label: 'Link range', value: '≤ 1 km', basis: 'target' },
-    { label: 'Measured range / current draw', value: 'Not yet tested', basis: 'pending' },
+    { label: 'Field accuracy / range / current draw', value: 'Not yet tested', basis: 'pending' },
   ] as { label: string; value: string; basis: 'spec' | 'target' | 'measured' | 'pending' }[],
-  title: 'Acoustic Event Detection for Illegal Logging Prevention',
-  subtitle: 'using Spectral Analysis and LoRa Technology',
+  title: 'Edge-Based Real-Time Acoustic Event Detection for Illegal Logging Prevention',
+  subtitle: 'On-device TinyML with LoRa alerts',
   status: 'In progress',
-  role: 'Undergraduate thesis · Thesis lead',
+  role: 'Undergraduate thesis · Thesis lead, 3-member team',
   team: 'Paco (thesis lead), Cabatino, Dador',
   summary:
     'A battery-powered Raspberry Pi Pico (RP2040) sensor node listens for 2-stroke chainsaws, classifies the sound on the device, and sends an alert over LoRa without cellular or internet service. Working prototype; I lead the project and handle the hardware design, firmware development, and system integration.',
   cvBullets: [
-    'Led the hardware design, firmware development, and system integration of a battery-powered Raspberry Pi Pico (RP2040) sensor node and LoRa receiver.',
-    'Built an on-device audio pipeline (DMA sampling, FFT-based MFE features, int8 CNN from Edge Impulse) that classifies chainsaw, noise, and unknown sounds.',
-    'Built a LoRa point-to-point (SX1276, 923 MHz) alert link, designed for a 1 km off-grid range.',
+    'Led a three-member team, handling hardware design, firmware, and system integration of a Raspberry Pi Pico (RP2040) sensor node that detects chainsaw sounds on the device.',
+    'Deployed an Edge Impulse int8 CNN on MFE features of 16 kHz audio that classifies chainsaw, noise, and unknown sounds, scoring 98.99% on held-out test clips; field validation is in progress.',
+    'Built a LoRa point-to-point alert link (SX1276, 923 MHz) to a receiver and a browser dashboard (AI-assisted development).',
   ],
-  tags: ['RP2040', 'C++', 'DMA', 'FFT', 'MFE', 'Edge Impulse', 'TinyML', 'LoRa 923 MHz', 'SX1276 · SPI', 'Li-ion power'],
+  tags: ['RP2040', 'C++', 'MFE', 'Edge Impulse', 'TinyML', 'int8 CNN', 'LoRa 923 MHz', 'SX1276 · SPI', 'Web Serial', 'Li-ion power'],
   problem: 'Remote forests often lack cellular coverage, and satellite monitoring detects forest loss only after it happens.',
   solution:
     'A sensor node listens for 2-stroke chainsaws, classifies the sound on the device, and sends an alert over LoRa without cellular or internet service.',
   steps: [
     'A GY-MAX4466 microphone captures ambient sound.',
-    'A Raspberry Pi Pico (RP2040) samples the audio using DMA.',
-    'FFT-based Mel-filterbank energy (MFE) features are extracted.',
-    'A quantized int8 CNN, built in Edge Impulse, classifies three classes: chainsaw, noise, and unknown.',
-    'An SX1276 LoRa module sends the alert peer-to-peer at 923 MHz.',
-    'A Pico and LoRa receiver connects to a laptop over USB.',
+    'A Raspberry Pi Pico (RP2040) samples it at 16 kHz.',
+    'MFE features are computed over a 1 s window, every 250 ms.',
+    'An int8 CNN from Edge Impulse labels it chainsaw, noise, or unknown.',
+    'Two chainsaw scores of 0.80 or more in a row send a LoRa alert at 923 MHz.',
+    'The receiver passes alerts over USB to a browser dashboard.',
   ],
   hardware: [
     {
@@ -155,11 +157,12 @@ export const thesis = {
     },
     { label: 'Audio', text: "The MAX4466 output feeds the RP2040's ADC (GP26 / ADC0)." },
     { label: 'Radio', text: 'The SX1276 connects over SPI (GP16 to GP19), with DIO0 and RST on GP20 and GP21.' },
+    { label: 'Dashboard', text: "I built the receiver's browser dashboard with AI-assisted coding. It connects to the receiver's serial port through Web Serial and shows alerts and heartbeats." },
   ],
   targets: ['Detection radius of 80–150 m per node', 'LoRa link of up to 1 km'],
   challenge:
-    "The transmitter gave false alerts in rain. The planned fix is to record rain audio through the transmitter itself and add it to the classifier's training data.",
-  nextSteps: ['PCB design', 'Better antennas', 'Enclosures', 'Field testing', 'Receiver dashboard: status, alert log, RSSI, location, alarm'],
+    "The transmitter gave false alerts in rain, and the current test set has no rain recordings. The fix in progress is to record rain audio through the node itself and add it to the classifier's training data.",
+  nextSteps: ['Rain false-alert fix', 'PCB design', 'Enclosure', 'Chapter 4 testing', 'Field validation in Barangay Acmac'],
   schematics: [
     { src: '/img/thesis/schematic-transmitter.png', alt: 'Transmitter node schematic drawn in EasyEDA', caption: 'Transmitter' },
     { src: '/img/thesis/schematic-receiver.png', alt: 'Receiver node schematic drawn in EasyEDA', caption: 'Receiver' },
@@ -207,7 +210,7 @@ export const experience: Entry[] = [
 export const skills: SkillGroup[] = [
   { label: 'Electrical & Hardware', items: ['Circuit assembly', 'Wiring', 'Sensor interfacing', 'Troubleshooting', 'PEC'] },
   { label: 'Embedded Systems', items: ['Arduino', 'RP2040', 'C++', 'I2C', 'SPI', 'UART', 'LoRa 923 MHz'] },
-  { label: 'Signal Processing & ML', items: ['FFT', 'DMA sampling', 'Edge Impulse', 'TinyML'] },
+  { label: 'Signal Processing & ML', items: ['MFE features', 'Edge Impulse', 'TinyML', 'FFT'] },
   { label: 'Software & Tools', items: ['Python', 'Git', 'QGIS', 'LaTeX', 'Excel', 'Word'] },
   { label: 'Safety', items: ['DOLE COSH SO2'] },
   { label: 'Creative', items: ['Canva', 'Publicity material design', 'Logo design'] },
@@ -216,8 +219,8 @@ export const skills: SkillGroup[] = [
 // Wording used on the CV page (kept identical to the resume PDF).
 export const cvSkills: { label: string; items: string }[] = [
   { label: 'Electrical and Hardware', items: 'Circuit Assembly, Wiring, Sensor Interfacing, Troubleshooting' },
-  { label: 'Embedded Systems', items: 'Arduino, Raspberry Pi Pico (RP2040), I2C, SPI, UART, C++, Fast Fourier Transform (FFT)' },
-  { label: 'Signal Processing and ML', items: 'DMA sampling, Edge Impulse, TinyML' },
+  { label: 'Embedded Systems', items: 'Arduino, Raspberry Pi Pico (RP2040), C++, I2C, SPI, UART, LoRa' },
+  { label: 'Signal Processing and ML', items: 'Edge Impulse, TinyML (int8 CNN), MFE Audio Features' },
   { label: 'Software and Tools', items: 'Python, Git, QGIS, LaTeX, Microsoft Excel, Microsoft Word' },
   { label: 'Safety', items: 'Construction Occupational Safety and Health (COSH) SO2' },
 ];
