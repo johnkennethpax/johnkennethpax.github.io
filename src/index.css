@@ -15,6 +15,7 @@
   --flame: #09090b;
   --head: #a1a1aa;
   --accent: #d97706;
+  --logo: #c7743a;
   --spot: rgba(9, 9, 11, 0.05);
   --spot-edge: rgba(9, 9, 11, 0.55);
   color-scheme: light;
@@ -32,6 +33,7 @@
   --flame: #f5eedc;
   --head: #52525b;
   --accent: #f59e0b;
+  --logo: #e39a63;
   --spot: rgba(255, 255, 255, 0.08);
   --spot-edge: rgba(255, 255, 255, 0.9);
   color-scheme: dark;
@@ -140,11 +142,46 @@
 }
 [data-reveal='hidden'] { opacity: 0; transform: translateY(12px); }
 
+/* 3D tilt on project cards (CSS vars set in SpotlightCard). Mouse + motion-OK only. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .tilt-card {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform 180ms var(--ease-out), opacity 250ms var(--ease-out), border-color 300ms ease, background-color 300ms ease;
+  }
+  .tilt-card:not(:hover) { transition-duration: 500ms, 250ms, 300ms, 300ms; }
+}
+
+/* Dot-matrix background (canvas sits under the page content). */
+.dot-field ~ .page-layer { position: relative; z-index: 1; }
+.dot-field { position: fixed; inset: 0; z-index: 0; width: 100vw; height: 100vh; pointer-events: none; }
+
+/* Availability status: a slow monochrome pulse ring. */
+.avail-ping { opacity: 0; animation: avail-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite; }
+@keyframes avail-ping {
+  0% { transform: scale(1); opacity: 0.45; }
+  70%, 100% { transform: scale(2.6); opacity: 0; }
+}
+
+/* Floating keyboard shortcut hint (wide screens with a mouse). */
+.shortcut-hint {
+  position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 30; display: none; align-items: center; gap: 0.875rem;
+  border: 1px solid var(--border); border-radius: 9999px; padding: 0.375rem 0.75rem 0.375rem 0.875rem;
+  background: color-mix(in srgb, var(--bg) 85%, transparent); backdrop-filter: blur(8px);
+  font-family: var(--font-mono); font-size: 12px; color: var(--ink-muted);
+}
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) { .shortcut-hint { display: flex; } }
+.shortcut-hint kbd {
+  display: inline-grid; place-items: center; min-width: 1.25rem; height: 1.25rem; margin-right: 0.25rem; padding: 0 0.25rem;
+  border: 1px solid var(--border-strong); border-radius: 4px; font: inherit; font-size: 11px; color: var(--ink);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
   .spotlight-card .spot-light, .spotlight-card .spot-border { display: none; }
   [data-reveal] { opacity: 1 !important; transform: none !important; }
   .arrow-shift { transform: none !important; }
+  .avail-ping { display: none; }
+  .tilt-card { transform: none !important; }
 }
 
 /* ---------- Print: white paper, black ink, no UI chrome ---------- */
@@ -157,7 +194,8 @@
     color-scheme: light;
   }
   html, body { background: #ffffff !important; color: #000000 !important; }
-  .no-print, .scroll-progress { display: none !important; }
+  .no-print, .scroll-progress, .dot-field, .shortcut-hint, .avail-ping { display: none !important; }
+  .tilt-card { transform: none !important; }
   [data-reveal], .dim-item, .arrow-shift { opacity: 1 !important; transform: none !important; transition: none !important; }
   body * { animation: none !important; box-shadow: none !important; backdrop-filter: none !important; }
   .cv a { text-decoration: none; }
