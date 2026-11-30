@@ -62,7 +62,10 @@ for (const src of [...new Set([...html.matchAll(/(?:src|href)="(\/(?:img|brand)\
 }
 // Without JavaScript these controls do nothing, so the file copy leaves them out.
 html = html.replace('</head>', `<style>
-  .theme-option, [data-theme-option], button[title^="Opens the print dialog"], [aria-label="Filter projects by track"],
+  /* Unlayered on purpose: hosts that wrap this file (e.g. an artifact viewer) inject their own body
+     background, color and font, which would beat the site's @layer base rules. */
+  html, body { background: var(--bg) !important; color: var(--ink) !important; font-family: var(--font-sans) !important; font-size: 16px; line-height: 1.5; }
+  [aria-label="Color theme"], .theme-option, [data-theme-option], button[title^="Opens the print dialog"], [aria-label="Filter projects by track"],
   button[aria-label^="Copy"], footer button { display: none !important; }
   details > summary { pointer-events: none; }
 </style></head>`);
@@ -104,7 +107,7 @@ const pipelineSvg = await page.evaluate(() => {
 });
 await page.emulateMedia({ media: 'screen' });
 await page.addStyleTag({ content: `
-  nav[aria-label="Sections"], .theme-option, [data-theme-option], [aria-label="Filter projects by track"], footer button { display: none !important; }
+  nav[aria-label="Sections"], [aria-label="Color theme"], .theme-option, [data-theme-option], [aria-label="Filter projects by track"], footer button { display: none !important; }
   button[title^="Opens the print dialog"], button[aria-label^="Copy"] { display: none !important; }
   figure, li, tr, dl > div, h2, h3, .card:not(.project-card) { break-inside: avoid; }
   h2, h3, h4 { break-after: avoid; }
