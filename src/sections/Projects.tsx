@@ -12,7 +12,7 @@ const H4 = ({ children }: { children: string }) => <h4 className="text-base font
 
 function ThesisCard() {
   return (
-    <SpotlightCard>
+    <SpotlightCard tilt>
       <ZoomImage
         src={thesis.cover.src}
         srcSet={thesis.cover.srcSet}
@@ -176,7 +176,7 @@ function ThesisCard() {
 
 function CourseworkCard({ item }: { item: (typeof coursework)[number] }) {
   return (
-    <SpotlightCard className="dim-item h-full">
+    <SpotlightCard tilt className="dim-item h-full">
       <div className="p-6">
         <div className="flex flex-wrap items-center gap-3">
           <span className="rounded-full border border-hairline px-2.5 font-mono text-xs uppercase leading-6 tracking-wider text-ash">Coursework</span>
