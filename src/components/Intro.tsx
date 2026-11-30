@@ -4,11 +4,23 @@ import { AnimatePresence, motion } from 'motion/react';
 import { Emblem } from './Emblem';
 
 const KEY = 'kp-boot-shown';
-const LINES = [
-  'SYS_INIT // JOHN KENNETH S. PACO (BSEE)',
-  'SAFETY_CRED // DOLE_SO2 [VERIFIED]',
-  'TELEMETRY // RP2040_TINYML_LORA [OK]',
-];
+const NAME = 'John Kenneth S. Paco';
+const ROLE = 'Electrical Engineering';
+
+// A noisy trace that settles into a flat hairline: the "signal lock" before the name appears.
+// Deterministic so every visit draws the same line.
+const TRACE = (() => {
+  const pts: string[] = [];
+  for (let i = 0; i <= 120; i++) {
+    const x = (i / 120) * 600;
+    const env = Math.sin((i / 120) * Math.PI); // quiet at both ends, busiest in the middle
+    const y = 20 - env * (Math.sin(i * 0.9) * 9 + Math.sin(i * 2.3 + 1) * 5 + Math.sin(i * 0.31) * 4);
+    pts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+  }
+  return `M${pts.join(' L')}`;
+})();
+
+const EASE = [0.16, 1, 0.3, 1] as const;
 
 const IntroContext = createContext({ done: true, replay: () => {}, canPlay: false });
 /** True once the boot intro has finished (or was skipped). Entrance animations wait for it. */
@@ -29,7 +41,8 @@ function shouldPlay(): boolean {
 }
 
 /**
- * Firmware-style boot screen (~1.1s): emblem plus three POST lines, then the overlay wipes upward.
+ * Opening sequence (~1.5s): a signal trace draws in and settles to a flat hairline ("lock"), the name
+ * rises from behind that line, then the overlay lifts away.
  * Plays once per browser session, skips on click or Escape, and never runs with reduced motion.
  */
 export function IntroProvider({ children }: { children: ReactNode }) {
@@ -73,7 +86,7 @@ export function IntroProvider({ children }: { children: ReactNode }) {
     if (!playing) return;
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    const t = window.setTimeout(() => finish(false), 850);
+    const t = window.setTimeout(() => finish(false), 1250);
     const onKey = (e: KeyboardEvent) => e.key === 'Escape' && finish(true);
     window.addEventListener('keydown', onKey);
     return () => {
@@ -96,7 +109,7 @@ export function IntroProvider({ children }: { children: ReactNode }) {
             className="fixed inset-0 z-[100] flex cursor-pointer items-center justify-center bg-ink px-6 print:hidden"
             initial={{ y: 0 }}
             animate={wiping ? { y: '-100%' } : { y: 0 }}
-            transition={{ duration: 0.26, ease: [0.76, 0, 0.24, 1] }}
+            transition={{ duration: 0.4, ease: [0.76, 0, 0.24, 1] }}
             onAnimationComplete={() => {
               if (wiping) {
                 setPlaying(false);
@@ -104,28 +117,79 @@ export function IntroProvider({ children }: { children: ReactNode }) {
               }
             }}
           >
-            <div className="w-full max-w-md">
-              <Emblem className="h-16 w-16" />
-              <ul className="mt-6 space-y-1.5 font-mono text-[11px] leading-5 text-fg sm:text-xs">
-                {LINES.map((line, i) => (
-                  <motion.li
-                    key={line}
-                    initial={{ opacity: 0, x: -4 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.08, delay: 0.1 + i * 0.17 }}
-                  >
-                    <span className="text-smoke">&gt; </span>
-                    {line}
-                  </motion.li>
-                ))}
-              </ul>
-              <motion.span
-                aria-hidden="true"
-                className="mt-2 inline-block h-3.5 w-2 bg-fg"
-                animate={{ opacity: [1, 0, 1] }}
-                transition={{ duration: 0.5, repeat: Infinity }}
-              />
-              <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.2em] text-smoke">Click or press Esc to skip</p>
+            <div className="w-full max-w-xl">
+              <div className="flex items-center justify-between font-mono text-xs uppercase tracking-[0.2em] text-smoke">
+                <motion.span
+                  className="flex items-center gap-3"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.2 }}
+                >
+                  <Emblem className="h-6 w-6" />
+                  <span className="relative inline-block">
+                    <motion.span
+                      className="block"
+                      initial={{ opacity: 1 }}
+                      animate={{ opacity: 0 }}
+                      transition={{ duration: 0.1, delay: 0.55 }}
+                    >
+                      Signal init
+                    </motion.span>
+                    <motion.span
+                      className="absolute inset-0 text-fg"
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ duration: 0.1, delay: 0.6 }}
+                    >
+                      Signal lock
+                    </motion.span>
+                  </span>
+                </motion.span>
+                <motion.span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 rounded-full bg-fg"
+                  initial={{ opacity: 0.2 }}
+                  animate={{ opacity: [0.2, 1, 0.2, 1] }}
+                  transition={{ duration: 0.6, times: [0, 0.3, 0.6, 1] }}
+                />
+              </div>
+
+              <svg viewBox="0 0 600 40" preserveAspectRatio="none" className="mt-5 block h-10 w-full overflow-visible" aria-hidden="true">
+                <motion.path
+                  d={TRACE}
+                  fill="none"
+                  strokeWidth={1}
+                  vectorEffect="non-scaling-stroke"
+                  className="stroke-fg"
+                  style={{ originY: '50%' }}
+                  initial={{ pathLength: 0, scaleY: 1 }}
+                  animate={{ pathLength: 1, scaleY: 0.02 }}
+                  transition={{
+                    pathLength: { duration: 0.45, ease: 'linear' },
+                    scaleY: { duration: 0.35, delay: 0.3, ease: EASE },
+                  }}
+                />
+              </svg>
+
+              <div className="mt-4 overflow-hidden">
+                <motion.p
+                  className="font-sans text-3xl font-bold tracking-tight text-fg sm:text-5xl"
+                  initial={{ y: '105%' }}
+                  animate={{ y: 0 }}
+                  transition={{ duration: 0.55, delay: 0.55, ease: EASE }}
+                >
+                  {NAME}
+                </motion.p>
+              </div>
+              <motion.p
+                className="mt-3 font-mono text-xs uppercase tracking-[0.25em] text-ash sm:text-sm"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ duration: 0.3, delay: 0.8 }}
+              >
+                {ROLE}
+              </motion.p>
+              <p className="mt-10 font-mono text-xs uppercase tracking-[0.2em] text-smoke">Click or press Esc to skip</p>
             </div>
           </motion.div>
         )}
