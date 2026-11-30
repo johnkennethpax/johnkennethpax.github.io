@@ -1,6 +1,5 @@
-import { motion } from 'motion/react';
 import { useEffect, useRef } from 'react';
-import { FileDown, Mail } from 'lucide-react';
+import { ArrowUpRight, FileDown, Mail } from 'lucide-react';
 import { profile, sections } from '../data/profile';
 import { TextReveal } from './TextReveal';
 import { GithubIcon, LinkedinIcon } from './BrandIcons';
@@ -9,7 +8,7 @@ import { ThemeToggle } from './ThemeToggle';
 import { CopyEmail } from './CopyEmail';
 
 const iconBtn =
-  'inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-hairline px-3 text-sm text-ash transition-colors duration-200 hover:border-strong hover:text-fg lg:w-9 lg:px-0';
+  'group inline-flex h-10 items-center justify-center gap-2 rounded-lg border border-hairline px-3 text-sm text-ash transition-colors duration-200 hover:border-strong hover:text-fg lg:w-9 lg:px-0';
 const copyBtn =
   'inline-flex h-10 items-center gap-2 rounded-lg border border-hairline px-3 text-sm text-fg transition-colors duration-200 hover:border-strong hover:bg-raised';
 
@@ -41,9 +40,11 @@ export function SocialLinks() {
     <>
       <a className={iconBtn} href={profile.github} target="_blank" rel="noopener noreferrer" title="GitHub" aria-label="GitHub">
         <GithubIcon size={16} /> <span className="lg:sr-only">GitHub</span>
+        <ArrowUpRight size={12} aria-hidden="true" className="arrow-shift -ml-1 text-smoke group-hover:-translate-y-0.5 group-hover:translate-x-0.5 lg:hidden" />
       </a>
       <a className={iconBtn} href={profile.linkedin} target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">
         <LinkedinIcon size={16} /> <span className="lg:sr-only">LinkedIn</span>
+        <ArrowUpRight size={12} aria-hidden="true" className="arrow-shift -ml-1 text-smoke group-hover:-translate-y-0.5 group-hover:translate-x-0.5 lg:hidden" />
       </a>
       <a className={iconBtn} href={`mailto:${profile.email}`} title={profile.email} aria-label={`Email ${profile.email}`}>
         <Mail size={16} aria-hidden="true" /> <span className="lg:sr-only">Email</span>
@@ -105,14 +106,11 @@ export function Sidebar({ active }: { active: string }) {
                       on ? 'text-fg' : 'text-smoke hover:text-fg'
                     }`}
                   >
-                    <span className="relative h-px w-12 bg-hairline transition-colors duration-300 group-hover:bg-smoke">
-                      {on && (
-                        <motion.span
-                          layoutId="spy-indicator"
-                          className="absolute inset-0 bg-fg"
-                          transition={{ type: 'spring', stiffness: 420, damping: 38 }}
-                        />
-                      )}
+                    <span
+                      aria-hidden="true"
+                      className={`spy-track relative h-px bg-hairline group-hover:bg-smoke ${on ? 'w-16' : 'w-8 group-hover:w-12'}`}
+                    >
+                      <span className={`spy-fill absolute inset-0 bg-fg ${on ? 'is-on' : ''}`} />
                     </span>
                     {s.label}
                   </a>
@@ -157,13 +155,7 @@ export function MobileNav({ active }: { active: string }) {
                 className={`relative block px-3 py-3 font-mono text-[13px] uppercase tracking-[0.06em] ${on ? 'text-fg' : 'text-smoke'}`}
               >
                 {s.label}
-                {on && (
-                  <motion.span
-                    layoutId="mspy-indicator"
-                    className="absolute inset-x-3 bottom-0 h-px bg-fg"
-                    transition={{ type: 'spring', stiffness: 420, damping: 38 }}
-                  />
-                )}
+                <span aria-hidden="true" className={`spy-fill absolute inset-x-3 bottom-0 h-px bg-fg ${on ? 'is-on' : ''}`} />
               </a>
             </li>
           );

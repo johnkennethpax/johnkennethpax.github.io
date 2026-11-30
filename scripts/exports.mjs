@@ -66,6 +66,8 @@ html = html.replace('</head>', `<style>
   .theme-option, [data-theme-option], button[title^="Opens the print dialog"], [aria-label="Filter projects by track"],
   button[aria-label^="Copy"], footer button { display: none !important; }
   details > summary { pointer-events: none; }
+  .scroll-progress { display: none !important; }
+  [data-reveal], .dim-item { opacity: 1 !important; transform: none !important; }
 </style></head>`);
 await writeFile(out('John-Kenneth-Paco-Portfolio.html'), html);
 console.log('wrote HTML');
@@ -110,6 +112,9 @@ await page.addStyleTag({ content: `
   figure, li, tr, dl > div, h2, h3, .card:not(.spotlight-card) { break-inside: avoid; }
   h2, h3, h4 { break-after: avoid; }
   img { filter: none !important; }
+  .scroll-progress { display: none !important; }
+  [data-reveal], .dim-item { opacity: 1 !important; transform: none !important; transition: none !important; }
+  a[target="_blank"] > .arrow-shift { display: none !important; }
 ` });
 await page.waitForTimeout(300);
 await page.pdf({ path: out('John-Kenneth-Paco-Portfolio.pdf'), format: 'A4', printBackground: true, scale: 0.82, margin: { top: '12mm', bottom: '12mm', left: '10mm', right: '10mm' } });
