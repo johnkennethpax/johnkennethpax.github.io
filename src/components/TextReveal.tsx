@@ -14,7 +14,7 @@ interface TextRevealProps {
 }
 
 /**
- * Word-by-word blur/rise reveal. It plays when the boot intro hands over (first visit in a session);
+ * Word-by-word rise reveal (no blur). It plays when the boot intro hands over (first visit in a session);
  * otherwise the pre-rendered text is shown as-is so the hero never blinks.
  */
 export function TextReveal({ text, className, as = 'p', delay = 0, stagger = 0.07 }: TextRevealProps) {
@@ -35,8 +35,8 @@ export function TextReveal({ text, className, as = 'p', delay = 0, stagger = 0.0
           key={`${word}-${i}`}
           aria-hidden="true"
           className="inline-block will-change-transform"
-          initial={{ opacity: 0, y: '0.35em', filter: 'blur(8px)' }}
-          animate={introDone ? { opacity: 1, y: 0, filter: 'blur(0px)' } : undefined}
+          initial={{ opacity: 0, y: '0.35em' }}
+          animate={introDone ? { opacity: 1, y: 0 } : undefined}
           transition={{ duration: 0.7, delay: delay + i * stagger, ease: [0.22, 1, 0.36, 1] }}
         >
           {word}

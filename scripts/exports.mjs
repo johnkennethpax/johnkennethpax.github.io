@@ -114,9 +114,12 @@ await page.evaluate(({ html, css, slug }) => {
 await page.waitForLoadState('networkidle');
 await page.evaluate(() => Promise.all([...document.images].map((i) => (i.complete ? null : new Promise((r) => { i.onload = i.onerror = r; })))));
 const pipelineSvg = await page.evaluate(() => {
-  const svgs = [...document.querySelectorAll('#case-study svg')].filter((s) => s.getBoundingClientRect().width > 300);
-  const svg = svgs[0];
+  // The wide (horizontal) diagram only shows at desktop widths, so unhide its wrapper while copying it.
+  const svg = [...document.querySelectorAll('#case-study figure svg')].find((s) => s.viewBox.baseVal.width > s.viewBox.baseVal.height);
   if (!svg) return '';
+  const holder = svg.parentElement;
+  const prevDisplay = holder.style.display;
+  holder.style.display = 'block';
   // The diagram is styled by the site's CSS, so copy the computed paint onto a clone for the slide.
   const clone = svg.cloneNode(true);
   const src = [svg, ...svg.querySelectorAll('*')];
@@ -131,6 +134,7 @@ const pipelineSvg = await page.evaluate(() => {
   clone.removeAttribute('width');
   clone.removeAttribute('height');
   clone.style.removeProperty('width');
+  holder.style.display = prevDisplay;
   return clone.outerHTML;
 });
 await page.emulateMedia({ media: 'screen' });

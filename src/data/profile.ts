@@ -244,7 +244,7 @@ export const experience: Entry[] = [
 export const skills: SkillGroup[] = [
   { label: 'Electrical & Hardware', items: ['Circuit assembly', 'Wiring', 'Sensor interfacing', 'Troubleshooting', 'PEC'] },
   { label: 'Embedded Systems', items: ['Arduino', 'RP2040', 'C++', 'I2C', 'SPI', 'UART', 'LoRa 923 MHz'] },
-  { label: 'Signal Processing & ML', items: ['MFE features', 'Edge Impulse', 'TinyML', 'FFT'] },
+  { label: 'Signal Processing & ML', items: ['MFE features', 'Edge Impulse', 'TinyML'] },
   { label: 'Software & Tools', items: ['Python', 'Git', 'QGIS', 'LaTeX', 'Excel', 'Word'] },
   { label: 'Safety', items: ['DOLE COSH SO2'] },
   { label: 'Creative', items: ['Canva', 'Publicity material design', 'Logo design'] },
