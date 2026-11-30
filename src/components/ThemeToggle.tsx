@@ -38,7 +38,7 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
   };
 
   return (
-    <div role="group" aria-label="Color theme" className={`no-print inline-flex shrink-0 rounded-full border border-hairline p-0.5 font-mono text-[10px] tracking-[0.16em] ${className}`}>
+    <div role="group" aria-label="Color theme" className={`no-print inline-flex shrink-0 rounded-md border border-hairline bg-surface p-0.5 text-xs font-medium ${className}`}>
       {(['light', 'dark'] as const).map((t) => (
         <button
           key={t}
@@ -46,7 +46,7 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
           aria-pressed={theme === t}
           onClick={() => choose(t)}
           data-theme-option={t}
-          className="theme-option rounded-full px-2.5 py-1 uppercase text-smoke transition-colors duration-200 hover:text-fg"
+          className="theme-option min-h-9 rounded-[4px] px-3 py-1.5 capitalize text-smoke transition-colors duration-200 hover:text-fg"
         >
           {t}
         </button>
@@ -57,6 +57,6 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
 
 function apply(t: Theme, set: (t: Theme) => void) {
   document.documentElement.dataset.theme = t;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t === 'dark' ? '#050505' : '#ffffff');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', t === 'dark' ? '#020617' : '#f8fafc');
   set(t);
 }

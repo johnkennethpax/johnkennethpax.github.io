@@ -5,7 +5,6 @@ import { useScrollSpy } from './hooks/useScrollSpy';
 import { MobileNav, Sidebar } from './components/Sidebar';
 import { Emblem } from './components/Emblem';
 import { LightboxProvider } from './components/Lightbox';
-import { IntroProvider, useIntro } from './components/Intro';
 import { CvDocument } from './components/CvDocument';
 import { About } from './sections/About';
 import { Projects } from './sections/Projects';
@@ -14,16 +13,6 @@ import { Skills } from './sections/Skills';
 import { Credentials } from './sections/Credentials';
 
 const ids = sections.map((s) => s.id);
-
-function ReplayBoot() {
-  const { replay, canPlay } = useIntro();
-  if (!canPlay) return null;
-  return (
-    <button type="button" onClick={replay} className="no-print font-mono text-[11px] text-smoke transition-colors hover:text-fg">
-      [Replay Boot]
-    </button>
-  );
-}
 
 function Portfolio() {
   const active = useScrollSpy(ids);
@@ -59,7 +48,6 @@ function Portfolio() {
                 <p>© {new Date().getFullYear()} {profile.name} · {profile.location}</p>
                 <p className="mt-1">Built with Vite, React, TypeScript and Tailwind CSS.</p>
               </div>
-              <ReplayBoot />
             </footer>
           </main>
         </div>
@@ -74,11 +62,9 @@ function Portfolio() {
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <IntroProvider>
-        <LightboxProvider>
-          <Portfolio />
-        </LightboxProvider>
-      </IntroProvider>
+      <LightboxProvider>
+        <Portfolio />
+      </LightboxProvider>
     </MotionConfig>
   );
 }

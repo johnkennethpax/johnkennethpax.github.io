@@ -6,12 +6,12 @@ import { Section } from '../components/Section';
 function List({ title, items }: { title: string; items: Entry[] }) {
   return (
     <div className="card card-hover h-full p-6">
-      <h3 className="label">{title}</h3>
+      <h3 className="text-xl font-semibold text-fg">{title}</h3>
       <ul className="mt-5 space-y-5">
         {items.map((c) => (
           <li key={c.title}>
             <p className="font-medium leading-snug text-fg">{c.title}</p>
-            <p className="meta mt-1">{[c.org, c.dates].filter(Boolean).join(' · ')}</p>
+            <p className="mt-1 text-sm text-smoke">{[c.org, c.dates].filter(Boolean).join(' · ')}</p>
           </li>
         ))}
       </ul>

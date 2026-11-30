@@ -8,7 +8,7 @@ import { Section } from '../components/Section';
 import { SpotlightCard } from '../components/SpotlightCard';
 import { ZoomImage } from '../components/Lightbox';
 
-const H4 = ({ children }: { children: string }) => <h4 className="label text-fg">{children}</h4>;
+const H4 = ({ children }: { children: string }) => <h4 className="text-base font-semibold text-fg">{children}</h4>;
 
 function ThesisCard() {
   return (
@@ -27,24 +27,24 @@ function ThesisCard() {
       />
       <div className="p-6 sm:p-8">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="rounded-full border border-fg px-2.5 font-mono text-[10px] uppercase leading-5 tracking-widest text-fg">
+          <span className="rounded-[3px] border border-accent px-2 font-mono text-xs leading-6 text-accent-text">
             {thesis.status}
           </span>
           <span className="meta">{thesis.role}</span>
         </div>
-        <p className="label mt-5 text-fg">{thesis.systemName}</p>
-        <h3 className="mt-2 text-2xl font-bold leading-snug tracking-tight text-fg">{thesis.title}</h3>
-        <p className="mt-1 text-sm text-smoke">{thesis.subtitle}</p>
-        <p className="mt-4 leading-relaxed text-ash">{thesis.summary}</p>
+        <p className="label mt-5">{thesis.systemName}</p>
+        <h3 className="mt-2 text-2xl font-semibold leading-snug tracking-tight text-fg sm:text-[1.65rem]">{thesis.title}</h3>
+        <p className="mt-1 text-[15px] text-smoke">{thesis.subtitle}</p>
+        <p className="mt-4 text-[17px] leading-relaxed text-ash">{thesis.summary}</p>
         <ul className="mt-5 flex flex-wrap gap-2" aria-label="Key specifications">
           {thesis.callouts.map((c) => (
             <li key={c} className="callout">{c}</li>
           ))}
         </ul>
 
-        <div className="mt-6 overflow-hidden rounded-xl border border-hairline">
-          <table className="w-full border-collapse text-left font-mono text-[12px]">
-            <caption className="border-b border-hairline bg-raised px-3 py-2 text-left label">Engineering metrics</caption>
+        <div className="mt-6 overflow-hidden rounded-md border border-hairline">
+          <table className="w-full border-collapse text-left text-sm">
+            <caption className="border-b border-hairline bg-raised px-3 py-2.5 text-left text-sm font-semibold text-fg">Engineering metrics</caption>
             <thead className="sr-only">
               <tr><th scope="col">Parameter</th><th scope="col">Value</th><th scope="col">Basis</th></tr>
             </thead>
@@ -52,9 +52,9 @@ function ThesisCard() {
               {thesis.metrics.map((m) => (
                 <tr key={m.label} className="border-b border-hairline last:border-0">
                   <th scope="row" className="px-3 py-2 font-normal text-smoke">{m.label}</th>
-                  <td className="px-3 py-2 text-fg">{m.value}</td>
+                  <td className="px-3 py-2 font-mono text-[13px] text-fg">{m.value}</td>
                   <td className="px-3 py-2 text-right">
-                    <span className={`rounded-full border px-2 py-0.5 text-[10px] uppercase tracking-wider ${m.basis === 'measured' ? 'border-fg text-fg' : m.basis === 'pending' ? 'border-dashed border-strong text-smoke' : 'border-hairline text-smoke'}`}>
+                    <span className={`rounded-[3px] border px-1.5 py-0.5 font-mono text-xs ${m.basis === 'measured' ? 'border-accent text-accent-text' : m.basis === 'pending' ? 'border-dashed border-strong text-smoke' : 'border-hairline text-smoke'}`}>
                       {m.basis}
                     </span>
                   </td>
@@ -75,25 +75,25 @@ function ThesisCard() {
         </div>
 
         <div className="mt-8">
-          <h4 className="label text-fg">Design decisions</h4>
+          <h4 className="text-base font-semibold text-fg">Design decisions</h4>
           <dl className="mt-3 grid gap-3 sm:grid-cols-2">
             {thesis.decisions.map((d) => (
-              <div key={d.title} className="rounded-xl border border-hairline bg-ink p-4">
-                <dt className="text-sm font-bold text-fg">{d.title}</dt>
-                <dd className="mt-1.5 text-sm leading-relaxed text-ash">{d.text}</dd>
+              <div key={d.title} className="rounded-md border border-hairline bg-ink p-4">
+                <dt className="text-[15px] font-semibold text-fg">{d.title}</dt>
+                <dd className="mt-1.5 text-[15px] leading-relaxed text-ash">{d.text}</dd>
               </div>
             ))}
           </dl>
         </div>
 
         <details className="group/details mt-8 border-t border-hairline pt-6">
-          <summary className="group inline-flex items-center gap-2 text-sm font-bold text-fg">
+          <summary className="group inline-flex min-h-11 items-center gap-2 text-base font-semibold text-fg">
             <ChevronRight size={16} aria-hidden="true" className="transition-transform duration-300 group-open/details:rotate-90" />
             Engineering details
             <span aria-hidden="true" className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
           </summary>
 
-          <div className="mt-6 space-y-10 text-[15px] leading-relaxed text-ash">
+          <div className="mt-6 space-y-10 text-base leading-relaxed text-ash">
             <p className="meta">Team: {thesis.team}</p>
 
             <div className="grid gap-6 sm:grid-cols-2">
@@ -106,7 +106,7 @@ function ThesisCard() {
               <ol className="mt-3 space-y-2">
                 {thesis.steps.map((s, i) => (
                   <li key={s} className="flex gap-3">
-                    <span className="font-mono text-fg">{String(i + 1).padStart(2, '0')}</span>
+                    <span className="font-mono text-accent-text">{String(i + 1).padStart(2, '0')}</span>
                     <span>{s}</span>
                   </li>
                 ))}
@@ -117,7 +117,7 @@ function ThesisCard() {
               <H4>Hardware</H4>
               <div className="mt-3 grid gap-3 sm:grid-cols-2">
                 {thesis.schematics.map((sch) => (
-                  <figure key={sch.src} className="overflow-hidden rounded-xl border border-hairline transition-colors hover:border-strong">
+                  <figure key={sch.src} className="overflow-hidden rounded-md border border-hairline transition-colors hover:border-strong">
                     <ZoomImage src={sch.src} width={1169} height={827} loading="lazy" alt={sch.alt} className="bg-white" />
                     <figcaption className="px-3 py-2 meta">{sch.caption} schematic · tap to enlarge</figcaption>
                   </figure>
@@ -125,7 +125,7 @@ function ThesisCard() {
               </div>
               <ul className="dash-list mt-4 space-y-2">
                 {thesis.hardware.map((h) => (
-                  <li key={h.label}><span className="text-fg">{h.label}:</span> {h.text}</li>
+                  <li key={h.label}><span className="font-medium text-fg">{h.label}:</span> {h.text}</li>
                 ))}
               </ul>
             </div>
@@ -160,7 +160,7 @@ function ThesisCard() {
                     height={g.h}
                     loading="lazy"
                     alt={g.alt}
-                    frameClassName={`rounded-xl border border-hairline transition-colors hover:border-strong ${i === 4 ? 'col-span-2 sm:col-span-1' : ''}`}
+                    frameClassName={`rounded-md border border-hairline transition-colors hover:border-strong ${i === 4 ? 'col-span-2 sm:col-span-1' : ''}`}
                     className={`object-cover ${i === 4 ? 'aspect-[3/2] sm:aspect-[3/4]' : 'aspect-[3/4]'}`}
                   />
                 ))}
@@ -179,11 +179,11 @@ function CourseworkCard({ item }: { item: (typeof coursework)[number] }) {
     <SpotlightCard className="h-full">
       <div className="p-6">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="rounded-full border border-hairline px-2.5 font-mono text-[10px] uppercase leading-5 tracking-widest text-ash">Coursework</span>
+          <span className="rounded-[3px] border border-hairline px-2 font-mono text-xs leading-6 text-ash">Coursework</span>
           <span className="meta">{item.course}</span>
         </div>
-        <h3 className="mt-3 text-lg font-bold leading-snug text-fg">{item.title}</h3>
-        <p className="mt-2 text-sm leading-relaxed text-ash">{item.detail}</p>
+        <h3 className="mt-3 text-lg font-semibold leading-snug text-fg">{item.title}</h3>
+        <p className="mt-2 text-[15px] leading-relaxed text-ash">{item.detail}</p>
         <ul className="mt-4 flex flex-wrap gap-2">
           {item.tags.map((t) => (
             <li key={t} className="pill">{t}</li>
@@ -210,11 +210,11 @@ export function Projects() {
               type="button"
               aria-pressed={on}
               onClick={() => setFilter(t.id)}
-              className={`rounded-full border px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors duration-200 ${
-                on ? 'border-accent bg-accent/10 text-accent' : 'border-hairline text-smoke hover:border-strong hover:text-fg'
+              className={`min-h-10 rounded-md border px-3.5 py-2 text-sm font-medium transition-colors duration-200 ${
+                on ? 'border-accent bg-accent/10 text-accent-text' : 'border-hairline text-smoke hover:border-strong hover:text-fg'
               }`}
             >
-              {t.label} <span className="opacity-60">{count(t.id)}</span>
+              {t.label} <span className="font-mono text-xs text-smoke">{count(t.id)}</span>
             </button>
           );
         })}

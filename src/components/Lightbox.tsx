@@ -101,7 +101,7 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
               src={shot.src}
               alt={shot.alt}
               onClick={(e) => e.stopPropagation()}
-              className="max-h-[80vh] w-auto max-w-full rounded-xl border border-hairline object-contain"
+              className="max-h-[80vh] w-auto max-w-full rounded-md border border-hairline object-contain"
               initial={{ scale: 0.96 }}
               animate={{ scale: 1 }}
               exit={{ scale: 0.96 }}

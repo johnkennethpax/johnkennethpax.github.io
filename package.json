@@ -11,6 +11,7 @@
     "exports": "node --experimental-strip-types --no-warnings scripts/exports.mjs"
   },
   "dependencies": {
+    "@fontsource-variable/ibm-plex-sans": "^5.3.0",
     "@fontsource-variable/jetbrains-mono": "^5.3.0",
     "lucide-react": "^1.80.0",
     "motion": "^14.14.0",

@@ -5,10 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Ken Paco | Electrical Engineering Portfolio</title>
     <meta name="description" content="John Kenneth S. Paco: BS Electrical Engineering student and Qualified Safety Officer 2 building embedded and IoT systems, including an RP2040 + LoRa acoustic sensor for illegal logging detection." />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#f8fafc" />
     <script>
-      // Before first paint: saved theme, else the OS preference. Also cover the pre-rendered page
-      // while the once-per-session boot intro is about to mount (removed by React, or after 4s).
+      // Before first paint: saved theme, else the OS preference.
       (function () {
         var d = document.documentElement, t = null;
         try { t = localStorage.getItem('kp-theme'); } catch (e) {}
@@ -17,19 +16,10 @@
         }
         d.setAttribute('data-theme', t);
         var m = document.querySelector('meta[name="theme-color"]');
-        if (m) m.setAttribute('content', t === 'dark' ? '#050505' : '#ffffff');
-        var boot = false;
-        try {
-          boot = sessionStorage.getItem('kp-boot-shown') !== '1' &&
-            !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-        } catch (e) {}
-        if (boot) {
-          d.classList.add('kp-boot');
-          setTimeout(function () { d.classList.remove('kp-boot'); }, 4000);
-        }
+        if (m) m.setAttribute('content', t === 'dark' ? '#020617' : '#f8fafc');
       })();
     </script>
-    <style>html.kp-boot body { visibility: hidden; } html[data-theme='dark'] { background: #050505; }</style>
+    <style>html[data-theme='dark'] { background: #020617; }</style>
     <link rel="canonical" href="https://johnkennethpax.github.io/" />
     <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico?v=2" sizes="48x48" />
@@ -96,8 +86,6 @@
         ]
       }
     </script>
-    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
-    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&display=swap" />
   </head>
   <body>
     <div id="root"></div>

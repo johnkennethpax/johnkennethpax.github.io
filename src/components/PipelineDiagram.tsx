@@ -131,10 +131,10 @@ function Vertical() {
 export function PipelineDiagram() {
   return (
     <figure>
-      <div className="hidden overflow-hidden rounded-xl border border-hairline sm:block">
+      <div className="hidden overflow-hidden rounded-md border border-hairline sm:block">
         <Horizontal />
       </div>
-      <div className="overflow-hidden rounded-xl border border-hairline sm:hidden">
+      <div className="overflow-hidden rounded-md border border-hairline sm:hidden">
         <Vertical />
       </div>
     </figure>

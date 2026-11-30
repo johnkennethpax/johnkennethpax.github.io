@@ -1,39 +1,47 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/jetbrains-mono';
+@import '@fontsource-variable/ibm-plex-sans';
 
-/* ---------- Dual-polarity monochrome tokens (light is the default) ---------- */
+/* ---------- Tokens from the UI/UX Pro Max design system ----------
+   Style: Minimalism & Swiss. Palette: "Industrial grey + safety orange" (slate neutrals, one orange
+   accent). Type: "Developer Mono" pairing, IBM Plex Sans for reading + JetBrains Mono for data.
+   Orange fills carry black text; orange text uses the darker --accent-text so it clears 4.5:1. */
 :root,
 [data-theme='light'] {
-  --bg: #ffffff;
-  --surface: #fafafa;
-  --surface-hover: #f4f4f5;
-  --ink: #09090b;
-  --ink-secondary: #52525b;
-  --ink-muted: #71717a;
-  --border: #e4e4e7;
-  --border-strong: #a1a1aa;
-  --flame: #09090b;
-  --head: #a1a1aa;
-  --accent: #d97706;
-  --spot: rgba(9, 9, 11, 0.05);
-  --spot-edge: rgba(9, 9, 11, 0.55);
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --surface-hover: #f1f5f9;
+  --ink: #0f172a;
+  --ink-secondary: #334155;
+  --ink-muted: #475569;
+  --border: #e2e8f0;
+  --border-strong: #94a3b8;
+  --flame: #0f172a;
+  --head: #94a3b8;
+  --accent: #ea580c;
+  --accent-text: #c2410c;
+  --on-accent: #000000;
+  --spot: transparent;
+  --spot-edge: transparent;
   color-scheme: light;
 }
 
 [data-theme='dark'] {
-  --bg: #050505;
-  --surface: #0c0c0e;
-  --surface-hover: #131316;
-  --ink: #fafafa;
-  --ink-secondary: #a1a1aa;
-  --ink-muted: #71717a;
-  --border: #262626;
-  --border-strong: #52525b;
-  --flame: #f5eedc;
-  --head: #52525b;
-  --accent: #f59e0b;
-  --spot: rgba(255, 255, 255, 0.08);
-  --spot-edge: rgba(255, 255, 255, 0.9);
+  --bg: #020617;
+  --surface: #0b1222;
+  --surface-hover: #111a2e;
+  --ink: #f8fafc;
+  --ink-secondary: #cbd5e1;
+  --ink-muted: #94a3b8;
+  --border: #1e293b;
+  --border-strong: #475569;
+  --flame: #f8fafc;
+  --head: #475569;
+  --accent: #f97316;
+  --accent-text: #fb923c;
+  --on-accent: #000000;
+  --spot: transparent;
+  --spot-edge: transparent;
   color-scheme: dark;
 }
 
@@ -48,10 +56,12 @@
   --color-ash: var(--ink-secondary);
   --color-smoke: var(--ink-muted);
   --color-accent: var(--accent);
+  --color-accent-text: var(--accent-text);
+  --color-on-accent: var(--on-accent);
 }
 
 @theme {
-  --font-sans: 'Satoshi', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'IBM Plex Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
@@ -75,43 +85,27 @@
 }
 
 @layer components {
+  /* Square-cornered tags, 12px minimum, like part labels on a datasheet. */
   .pill {
-    @apply inline-flex items-center rounded-full border border-hairline bg-surface px-2.5 py-0.5 font-mono text-[11px] leading-5 text-ash transition-colors duration-200;
+    @apply inline-flex items-center rounded-[3px] border border-hairline bg-surface px-2 py-0.5 font-mono text-xs leading-5 text-ash transition-colors duration-200;
   }
   .pill:hover { @apply border-strong text-fg; }
-  .label { @apply font-mono text-[11px] uppercase tracking-[0.22em] text-ash; }
+  .label { @apply font-mono text-xs font-medium uppercase tracking-[0.14em] text-ash; }
   .meta { @apply font-mono text-xs text-smoke; }
-  .card { @apply rounded-2xl border border-hairline bg-surface transition-colors duration-300; }
-  .card-hover:hover { @apply border-strong bg-raised; }
+  .card { @apply rounded-md border border-hairline bg-surface transition-colors duration-200; }
+  .card-hover:hover { @apply border-strong; }
   .dash-list > li { @apply relative pl-5; }
-  .dash-list > li::before { content: ''; @apply absolute left-0 top-[0.72em] h-px w-2.5 bg-smoke; }
+  .dash-list > li::before { content: ''; @apply absolute left-0 top-[0.72em] h-px w-2.5 bg-accent; }
   /* Project visuals keep their true colors; only a slight zoom on hover. */
   .zoom-img { transition: transform 300ms ease-out; }
   /* High-contrast metric callout. */
-  .callout { @apply inline-flex items-center rounded-md bg-fg px-2 py-1 font-mono text-[11px] font-medium leading-4 text-ink; }
+  .callout { @apply inline-flex items-center rounded-[3px] bg-fg px-2 py-1 font-mono text-xs font-medium leading-4 text-ink; }
+  /* Section heading: a junction dot (from the JK mark) with a wire running off to the right. */
+  .node-rule { @apply relative h-px flex-1 bg-hairline; }
 }
-
-/* Spotlight card: soft radial light + border beam that follow the pointer (CSS vars set in JS). */
-.spotlight-card { --mx: 50%; --my: 0%; }
-.spotlight-card .spot-light,
-.spotlight-card .spot-border {
-  pointer-events: none; position: absolute; inset: 0; border-radius: inherit; opacity: 0;
-  transition: opacity 300ms ease;
-}
-.spotlight-card .spot-light { background: radial-gradient(520px circle at var(--mx) var(--my), var(--spot), transparent 45%); }
-.spotlight-card .spot-border {
-  padding: 1px;
-  background: radial-gradient(320px circle at var(--mx) var(--my), var(--spot-edge), transparent 55%);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
-}
-.spotlight-card:hover .spot-light,
-.spotlight-card:hover .spot-border { opacity: 1; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
-  .spotlight-card .spot-light, .spotlight-card .spot-border { display: none; }
 }
 
 /* ---------- Print: white paper, black ink, no UI chrome ---------- */

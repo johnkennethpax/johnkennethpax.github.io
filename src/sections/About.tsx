@@ -13,12 +13,12 @@ export function About() {
         {about.facts.map((f, i) => (
           <BlurFade key={f.label} delay={i * 0.05} className="card card-hover p-4">
             <dt className="meta">{f.label}</dt>
-            <dd className="mt-1 font-mono text-sm text-fg">{f.value}</dd>
+            <dd className="mt-1 text-[15px] font-medium text-fg">{f.value}</dd>
           </BlurFade>
         ))}
       </dl>
 
-      <h3 className="label mt-12">Education</h3>
+      <h3 className="mt-12 text-xl font-semibold text-fg">Education</h3>
       <ul className="mt-4 space-y-3">
         {education.map((e, i) => (
           <BlurFade as="li" key={e.title} delay={i * 0.05}>
