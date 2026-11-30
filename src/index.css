@@ -111,9 +111,40 @@
 .spotlight-card:hover .spot-light,
 .spotlight-card:hover .spot-border { opacity: 1; }
 
+/* ---------- Cursor and scroll interactivity (plain CSS; JS only sets attributes and variables) ---------- */
+:root { --ease-out: cubic-bezier(0.16, 1, 0.3, 1); }
+
+/* Hover focus: in a list of cards, the hovered card stays, its siblings step back. Mouse only. */
+.dim-item { transition: opacity 250ms var(--ease-out), border-color 300ms ease, background-color 300ms ease; }
+@media (hover: hover) and (pointer: fine) {
+  .dim-group:has(.dim-item:hover) .dim-item:not(:hover) { opacity: 0.55; }
+}
+
+/* External-link and "more" arrows: a crisp 2px nudge in the arrow's direction. */
+.arrow-shift { transition: transform 200ms var(--ease-out); }
+
+/* Scroll-spy hairline: the active line grows and fills from the left. */
+.spy-track { transition: width 450ms var(--ease-out), background-color 300ms ease; }
+.spy-fill { transform: scaleX(0); transform-origin: left; transition: transform 450ms var(--ease-out); }
+.spy-fill.is-on { transform: scaleX(1); }
+
+/* 1px reading-progress hairline (scaleX set from scroll position). */
+.scroll-progress {
+  position: fixed; inset: 0 0 auto 0; z-index: 60; height: 1px;
+  background: var(--ink); transform: scaleX(0); transform-origin: left; pointer-events: none;
+}
+
+/* One-time reveal. Only set after hydration, so pre-rendered HTML, print and exports never hide anything. */
+[data-reveal] {
+  transition: opacity 700ms var(--ease-out) var(--reveal-delay, 0ms), transform 700ms var(--ease-out) var(--reveal-delay, 0ms);
+}
+[data-reveal='hidden'] { opacity: 0; transform: translateY(12px); }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; scroll-behavior: auto !important; }
   .spotlight-card .spot-light, .spotlight-card .spot-border { display: none; }
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+  .arrow-shift { transform: none !important; }
 }
 
 /* ---------- Print: white paper, black ink, no UI chrome ---------- */
@@ -126,7 +157,8 @@
     color-scheme: light;
   }
   html, body { background: #ffffff !important; color: #000000 !important; }
-  .no-print { display: none !important; }
+  .no-print, .scroll-progress { display: none !important; }
+  [data-reveal], .dim-item, .arrow-shift { opacity: 1 !important; transform: none !important; transition: none !important; }
   body * { animation: none !important; box-shadow: none !important; backdrop-filter: none !important; }
   .cv a { text-decoration: none; }
   .cv section { break-inside: avoid-page; }

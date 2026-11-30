@@ -83,9 +83,9 @@ export function LightboxProvider({ children }: { children: ReactNode }) {
                 target="_blank"
                 rel="noopener"
                 onClick={(e) => e.stopPropagation()}
-                className="inline-flex items-center gap-1 font-mono text-xs text-ash hover:text-fg"
+                className="group inline-flex items-center gap-1 font-mono text-xs text-ash hover:text-fg"
               >
-                Open original <ArrowUpRight size={14} aria-hidden="true" />
+                Open original <ArrowUpRight size={14} aria-hidden="true" className="arrow-shift group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </a>
               <button
                 ref={closeRef}

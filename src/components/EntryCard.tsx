@@ -1,8 +1,10 @@
 import type { Entry } from '../data/profile';
+import { SpotlightCard } from './SpotlightCard';
 
 export function EntryCard({ entry }: { entry: Entry }) {
   return (
-    <div className="card card-hover p-6">
+    <SpotlightCard className="dim-item">
+      <div className="p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
         <h3 className="text-lg font-bold text-fg">
           {entry.title}
@@ -29,6 +31,7 @@ export function EntryCard({ entry }: { entry: Entry }) {
           ))}
         </ul>
       )}
-    </div>
+      </div>
+    </SpotlightCard>
   );
 }

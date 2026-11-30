@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ChevronRight } from 'lucide-react';
 import { coursework, thesis, tracks, type Track } from '../data/profile';
-import { BlurFade } from '../components/BlurFade';
+import { Reveal } from '../components/Reveal';
 import { PipelineDiagram } from '../components/PipelineDiagram';
 import { Section } from '../components/Section';
 import { SpotlightCard } from '../components/SpotlightCard';
@@ -90,7 +90,7 @@ function ThesisCard() {
           <summary className="group inline-flex min-h-11 items-center gap-2 text-base font-bold text-fg">
             <ChevronRight size={16} aria-hidden="true" className="transition-transform duration-300 group-open/details:rotate-90" />
             Engineering details
-            <span aria-hidden="true" className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
+            <span aria-hidden="true" className="arrow-shift inline-block group-hover:translate-x-0.5">→</span>
           </summary>
 
           <div className="mt-6 space-y-10 text-[15px] leading-relaxed text-ash">
@@ -176,7 +176,7 @@ function ThesisCard() {
 
 function CourseworkCard({ item }: { item: (typeof coursework)[number] }) {
   return (
-    <SpotlightCard className="h-full">
+    <SpotlightCard className="dim-item h-full">
       <div className="p-6">
         <div className="flex flex-wrap items-center gap-3">
           <span className="rounded-full border border-hairline px-2.5 font-mono text-xs uppercase leading-6 tracking-wider text-ash">Coursework</span>
@@ -223,18 +223,18 @@ export function Projects() {
         <AnimatePresence initial={false} mode="popLayout">
           {show(thesis.track) && (
             <motion.div key="thesis" layout exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
-              <BlurFade>
+              <Reveal>
                 <ThesisCard />
-              </BlurFade>
+              </Reveal>
             </motion.div>
           )}
           {show('power') && (
             <motion.div key="coursework" layout initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} transition={{ duration: 0.25 }}>
-              <div className="grid gap-4 xl:grid-cols-2">
+              <div className="dim-group grid gap-4 xl:grid-cols-2">
                 {coursework.map((c, i) => (
-                  <BlurFade key={c.title} delay={i * 0.05} className={i === 0 && coursework.length % 2 === 1 ? 'xl:col-span-2' : ''}>
+                  <Reveal key={c.title} delay={i * 0.06} className={i === 0 && coursework.length % 2 === 1 ? 'xl:col-span-2' : ''}>
                     <CourseworkCard item={c} />
-                  </BlurFade>
+                  </Reveal>
                 ))}
               </div>
             </motion.div>
