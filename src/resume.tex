@@ -28,7 +28,7 @@
 \if\withphoto1
 \noindent
 \begin{minipage}[c]{1.15in}
-  \includegraphics[width=1.15in]{photo.jpg}
+  {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.8pt}\fbox{\includegraphics[width=\dimexpr1.15in-1.6pt\relax]{photo.jpg}}}
 \end{minipage}\hspace{0.2in}%
 \begin{minipage}[c]{\dimexpr\linewidth-1.35in\relax}
   {\Huge John Kenneth S. Paco, SO2}\\[6pt]
