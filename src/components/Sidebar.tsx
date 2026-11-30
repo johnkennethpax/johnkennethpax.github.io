@@ -84,8 +84,11 @@ export function Sidebar({ active }: { active: string }) {
           stagger={0.04}
           className="mt-4 text-base font-medium text-fg"
         />
-        <div className="mt-3">
+        <div className="mt-3 flex flex-wrap gap-2">
           <AvailabilityBadge />
+          <span className="inline-flex items-center rounded-full border border-hairline px-3 py-1.5 font-mono text-xs uppercase tracking-[0.08em] text-fg">
+            DOLE COSH SO2
+          </span>
         </div>
         <p className={`mt-5 max-w-xl leading-relaxed lg:max-w-sm text-fg lg:max-xl:text-sm lg:[@media(max-height:880px)]:mt-3 lg:[@media(max-height:880px)]:text-[15px] lg:max-xl:[@media(max-height:880px)]:text-sm`}>{profile.summary.join(' ')}</p>
 

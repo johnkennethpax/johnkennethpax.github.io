@@ -11,12 +11,6 @@ export interface Entry {
   bullets?: string[];
 }
 
-export type Track = 'embedded' | 'power';
-export const tracks: { id: 'all' | Track; label: string }[] = [
-  { id: 'all', label: 'All' },
-  { id: 'embedded', label: 'Embedded & Edge AI' },
-  { id: 'power', label: 'Power Systems & Safety' },
-];
 
 export interface SkillGroup {
   label: string;
@@ -26,7 +20,7 @@ export interface SkillGroup {
 export const profile = {
   name: 'John Kenneth S. Paco',
   shortName: 'Ken Paco',
-  headline: 'BS Electrical Engineering | Qualified Safety Officer 2',
+  headline: 'Electrical Engineering Undergraduate | OJT / Cadet Engineer Applicant',
   summary: [
     'I build embedded and IoT systems, from sensor interfacing and power design to firmware and on-device signal processing.',
     "I'm currently leading my undergraduate thesis at St. Peter's College: an RP2040 acoustic sensor that detects chainsaws with TinyML and sends alerts over LoRa.",
@@ -46,6 +40,17 @@ export const profile = {
 export const about = {
   text:
     "I am an Electrical Engineering undergraduate at St. Peter's College, Iligan City, expected to graduate in 2027. I build embedded and IoT projects, including an edge-based acoustic system that detects chainsaw activity and sends alerts over LoRa. I also serve in my engineering student organization and as an SK Councilor in Barangay Acmac.",
+  // Key strengths, shown as a compact row in About (not a resume list).
+  strengths: [
+    'Embedded hardware',
+    'Microcontroller programming',
+    'Sensor interfacing & instrumentation',
+    'Circuit assembly & troubleshooting',
+    'Signal processing & TinyML',
+    'LoRa wireless',
+    'DOLE COSH Safety Officer 2',
+    'Project leadership & documentation',
+  ],
   facts: [
     { label: 'Based in', value: 'Iligan City, PH' },
     { label: 'Focus', value: 'Embedded · IoT · DSP' },
@@ -59,41 +64,36 @@ export const education: Entry[] = [
   { title: 'BS Electronics Engineering (Transferred)', org: 'Mindanao State University – Iligan Institute of Technology', dates: '2022 – 2024' },
 ];
 
-// Power-systems coursework shown as compact project cards (Power Systems & Safety track).
-export const coursework: { slug: string; title: string; course: string; format: string; detail: string; tags: string[] }[] = [
-  {
-    slug: 'distributed-generation',
-    format: 'IEEE-format technical report',
-    title: 'Distributed Generation Report',
-    course: 'Electrical Power Systems Quality',
-    detail: 'IEEE-format technical report on distributed generation.',
-    tags: ['Power quality', 'Distributed generation', 'IEEE format'],
-  },
-  {
-    slug: 'powerworld-experiments',
-    format: 'Lab exercises',
-    title: 'PowerWorld Simulator Experiments',
-    course: 'Power Systems Analysis Lab',
-    detail: 'Power system analysis exercises carried out in PowerWorld Simulator.',
-    tags: ['PowerWorld', 'Power systems analysis'],
-  },
-  {
-    slug: 'diesel-power-station',
-    format: 'Group report',
-    title: 'Diesel Power Station Schematic Arrangement',
-    course: 'Group report',
-    detail: 'Group report on the schematic arrangement of a diesel power station.',
-    tags: ['Power generation', 'Plant layout'],
-  },
-];
-
 export const thesis = {
   slug: 'acoustic-logging',
-  track: 'embedded' as Track,
+  id: 'PR-001',
+  category: 'Embedded / Edge AI',
+  type: 'Undergraduate thesis (group project)',
+  statusLabel: 'IN PROGRESS',
+  teamSize: '3 members',
+  myRole: 'Thesis lead: hardware design, firmware, system integration',
+  // One honest result for the card. The test set has no rain recordings.
+  result: '98.99% model accuracy on held-out test clips (no rain clips in the test set)',
+  // Firmware and software facts for the case study (from the thesis README).
+  firmware: [
+    'Samples the MAX4466 output at 16 kHz on the RP2040 ADC (GP26 / ADC0).',
+    'Computes MFE features over a 1 s window and runs the Edge Impulse int8 CNN on the node every 250 ms.',
+    'Edge Impulse estimates the model at 19.8 KB RAM and 31.4 KB flash on the RP2040.',
+    'Sends a LoRa alert only after two chainsaw scores of 0.80 or more in a row, then waits a 5 s cooldown.',
+    'The receiver Pico passes alerts over USB to a browser dashboard that reads the serial port through Web Serial (AI-assisted development).',
+  ],
+  // Stated plainly on the case study so nothing reads as finished when it is not.
+  limitations: [
+    'The 98.99% accuracy excludes rain recordings.',
+    'Rain-induced false alerts are under investigation.',
+    'Field accuracy is not yet established.',
+    'Communication range and current consumption are not yet measured.',
+    'PCB design, enclosure and field deployment are still planned.',
+  ],
   dates: '2026 – Present',
   // Compact home-page card: what it does and the one measured result, in about 40 words.
   cardSummary:
-    'A battery-powered RP2040 node that hears 2-stroke chainsaws, classifies the sound on the device, and sends a LoRa alert without cellular or internet service. Its int8 CNN scored 98.99% on held-out test clips; field testing is next.',
+    'A battery-powered RP2040 node that hears 2-stroke chainsaws, classifies the sound on the device, and sends a LoRa alert without cellular or internet service. It is a working prototype, now in final validation.',
   cardTags: ['RP2040', '923 MHz LoRa P2P', 'TinyML', 'Edge Impulse'],
   // "What I Did" on the case-study page. Restates facts from this file and the thesis README only.
   work: [
@@ -272,13 +272,17 @@ export const awards: Entry[] = [
 ];
 
 export const sections = [
-  { id: 'about', label: 'About' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'credentials', label: 'Credentials' },
+  { id: 'about', label: 'About', code: 'EE-01' },
+  { id: 'projects', label: 'Projects', code: 'PR-03' },
+  { id: 'experience', label: 'Experience', code: 'EX-04' },
+  { id: 'skills', label: 'Skills', code: 'SK-05' },
+  { id: 'credentials', label: 'Certifications', code: 'CE-06' },
+  { id: 'contact', label: 'Contact', code: 'CT-07' },
 ] as const;
 
+/** Small engineering-style record codes shown above section headings. */
+export const sectionCode = (id: string) => sections.find((s) => s.id === id)?.code ?? '';
+
 /** Every project with its own case-study page at /projects/<slug>.html. */
-export const projectSlugs = [thesis.slug, ...coursework.map((c) => c.slug)];
+export const projectSlugs = [thesis.slug];
 export const projectHref = (slug: string) => `/projects/${slug}.html`;
