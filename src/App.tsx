@@ -15,6 +15,7 @@ import { Projects } from './sections/Projects';
 import { Experience } from './sections/Experience';
 import { Skills } from './sections/Skills';
 import { Credentials } from './sections/Credentials';
+import { Contact } from './sections/Contact';
 
 const ids = sections.map((s) => s.id);
 
@@ -58,7 +59,8 @@ function Portfolio() {
             <Experience />
             <Skills />
             <Credentials />
-            <footer className="mt-28 flex items-start gap-3 border-t border-hairline pt-8 text-sm text-smoke">
+            <Contact />
+            <footer className="mt-16 flex items-start gap-3 border-t border-hairline pt-8 text-sm text-smoke">
               <Emblem className="h-7 w-7 shrink-0" />
               <div className="flex-1">
                 <p>© {new Date().getFullYear()} {profile.name} · {profile.location}</p>

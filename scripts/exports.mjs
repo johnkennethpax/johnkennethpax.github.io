@@ -9,7 +9,7 @@ import { extname, join, normalize, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import {
-  profile, about, education, thesis, coursework, experience, skills, certifications, awards,
+  profile, about, education, thesis, experience, skills, certifications, awards,
 } from '../src/data/profile.ts';
 
 const require = createRequire(import.meta.url);
@@ -181,7 +181,6 @@ const slides = [
   slide('Specifications and status', `<div class="cols"><table>${thesis.metrics.map((m) => `<tr><th>${esc(m.label)}</th><td>${esc(m.value)}</td><td class="mono small">${esc(m.basis)}</td></tr>`).join('')}</table>
     <div><h3>Engineering challenge</h3><p>${esc(thesis.challenge)}</p><h3>Next steps</h3>${pills(thesis.nextSteps)}</div></div>`),
   slide('Build log', `<div class="gallery">${(await Promise.all(thesis.gallery.map(async (g) => `<img src="${await img(`/img/thesis/${g.name}-sm.webp`)}" alt="">`))).join('')}</div>`),
-  slide('Power systems coursework', `<div class="grid3">${coursework.map((c) => `<div class="box"><p class="mono small">${esc(c.course)}</p><b>${esc(c.title)}</b><p>${esc(c.detail)}</p>${pills(c.tags)}</div>`).join('')}</div>`),
   slide('Leadership', `<div class="cols">${leadership.map((e) => `<div><p class="mono small">${esc(e.dates ?? '')}</p><h3>${esc(e.title)}</h3><p class="muted">${esc(e.org ?? '')}</p>${ul(e.bullets ?? [])}</div>`).join('')}</div>`, 'dense'),
   slide('Skills and credentials', `<div class="cols"><div>${skills.map((s) => `<div class="skill"><b>${esc(s.label)}</b>${pills(s.items)}</div>`).join('')}</div>
     <div><h3>Certifications</h3>${certifications.map((c) => `<div class="entry"><b>${esc(c.title)}</b><span>${esc(c.org ?? '')}</span><span class="mono small">${esc(c.dates ?? '')}</span></div>`).join('')}
