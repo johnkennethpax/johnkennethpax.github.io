@@ -5,7 +5,7 @@ import { Section } from '../components/Section';
 
 export function Experience() {
   return (
-    <Section id="experience" index="03" title="Experience & Leadership">
+    <Section id="experience" title="Experience & Leadership">
       <ol className="space-y-4">
         {experience.map((e, i) => (
           <BlurFade as="li" key={e.title} delay={i * 0.05}>

@@ -26,7 +26,7 @@
   --surface-hover: #131316;
   --ink: #fafafa;
   --ink-secondary: #a1a1aa;
-  --ink-muted: #71717a;
+  --ink-muted: #8b8b94;
   --border: #262626;
   --border-strong: #52525b;
   --flame: #f5eedc;
@@ -76,11 +76,13 @@
 
 @layer components {
   .pill {
-    @apply inline-flex items-center rounded-full border border-hairline bg-surface px-2.5 py-0.5 font-mono text-[11px] leading-5 text-ash transition-colors duration-200;
+    @apply inline-flex items-center rounded-full border border-hairline bg-surface px-2.5 py-0.5 font-mono text-[13px] leading-6 text-ash transition-colors duration-200;
   }
   .pill:hover { @apply border-strong text-fg; }
-  .label { @apply font-mono text-[11px] uppercase tracking-[0.22em] text-ash; }
-  .meta { @apply font-mono text-xs text-smoke; }
+  .label { @apply font-mono text-[13px] uppercase tracking-[0.1em] text-ash; }
+  /* Sub-headings inside sections and cards: readable sans, never smaller than body text's lead-in. */
+  .subhead { @apply text-lg font-bold leading-snug tracking-tight text-fg; }
+  .meta { @apply font-mono text-sm text-smoke; }
   .card { @apply rounded-2xl border border-hairline bg-surface transition-colors duration-300; }
   .card-hover:hover { @apply border-strong bg-raised; }
   .dash-list > li { @apply relative pl-5; }
@@ -88,7 +90,7 @@
   /* Project visuals keep their true colors; only a slight zoom on hover. */
   .zoom-img { transition: transform 300ms ease-out; }
   /* High-contrast metric callout. */
-  .callout { @apply inline-flex items-center rounded-md bg-fg px-2 py-1 font-mono text-[11px] font-medium leading-4 text-ink; }
+  .callout { @apply inline-flex items-center rounded-md bg-fg px-2 py-1 font-mono text-[13px] font-medium leading-5 text-ink; }
 }
 
 /* Spotlight card: soft radial light + border beam that follow the pointer (CSS vars set in JS). */

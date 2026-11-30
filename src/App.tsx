@@ -19,7 +19,7 @@ function ReplayBoot() {
   const { replay, canPlay } = useIntro();
   if (!canPlay) return null;
   return (
-    <button type="button" onClick={replay} className="no-print font-mono text-[11px] text-smoke transition-colors hover:text-fg">
+    <button type="button" onClick={replay} className="no-print min-h-10 font-mono text-[13px] text-smoke transition-colors hover:text-fg">
       [Replay Boot]
     </button>
   );

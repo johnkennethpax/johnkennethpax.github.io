@@ -27,7 +27,7 @@ export function DownloadCv({ className = '' }: { className?: string }) {
 
 export function AvailabilityBadge() {
   return (
-    <span className="inline-flex items-center gap-2 rounded-full border border-hairline px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-fg">
+    <span className="inline-flex items-center gap-2 rounded-full border border-hairline px-3 py-1.5 font-mono text-xs uppercase tracking-[0.08em] text-fg">
       <span className="relative flex h-2 w-2" aria-hidden="true">
         <span className="absolute inline-flex h-full w-full rounded-full bg-accent opacity-60 motion-safe:animate-ping" />
         <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
@@ -57,8 +57,8 @@ export function Sidebar({ active }: { active: string }) {
   return (
     <header className={`pt-8 lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[42%] lg:flex-col lg:justify-center-safe lg:gap-6 lg:overflow-y-auto lg:py-12 lg:[@media(min-height:1000px)]:py-16 lg:[@media(max-height:880px)]:py-8 print:static print:block print:h-auto print:w-full print:overflow-visible print:py-0`}>
       <div>
-        <div className="no-print hidden items-center justify-between gap-3 lg:flex">
-          <a href="#about" className="inline-flex min-w-0 items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-ash hover:text-fg">
+        <div className="no-print relative z-10 -mb-10 flex items-center justify-end gap-3 lg:mb-0 lg:justify-between">
+          <a href="#about" className="hidden min-w-0 items-center gap-2.5 font-mono text-xs uppercase tracking-[0.06em] text-ash hover:text-fg lg:inline-flex">
             <Emblem className="h-7 w-7 shrink-0" /> <span className="truncate">Ken Paco <span className="text-smoke">|</span> Electrical Engineering</span>
           </a>
           <ThemeToggle />
@@ -85,7 +85,7 @@ export function Sidebar({ active }: { active: string }) {
         <div className="mt-3">
           <AvailabilityBadge />
         </div>
-        <p className={`mt-5 max-w-sm leading-relaxed text-ash lg:max-xl:text-sm lg:[@media(max-height:880px)]:mt-3 lg:[@media(max-height:880px)]:text-[15px] lg:max-xl:[@media(max-height:880px)]:text-sm`}>{profile.summary.join(' ')}</p>
+        <p className={`mt-5 max-w-sm leading-relaxed text-fg lg:max-xl:text-sm lg:[@media(max-height:880px)]:mt-3 lg:[@media(max-height:880px)]:text-[15px] lg:max-xl:[@media(max-height:880px)]:text-sm`}>{profile.summary.join(' ')}</p>
 
         <div className="no-print mt-6 flex flex-wrap items-center gap-2 lg:[@media(max-height:880px)]:mt-4">
           <DownloadCv />
@@ -102,7 +102,7 @@ export function Sidebar({ active }: { active: string }) {
                   <a
                     href={`#${s.id}`}
                     aria-current={on ? 'true' : undefined}
-                    className={`group flex items-center gap-4 py-1 lg:[@media(min-height:1000px)]:py-1.5 font-mono text-[11px] uppercase tracking-[0.22em] transition-colors duration-200 ${
+                    className={`group flex items-center gap-4 py-1 lg:[@media(min-height:1000px)]:py-1.5 font-mono text-[13px] uppercase tracking-[0.12em] transition-colors duration-200 ${
                       on ? 'text-fg' : 'text-smoke hover:text-fg'
                     }`}
                   >
@@ -155,7 +155,7 @@ export function MobileNav({ active }: { active: string }) {
               <a
                 href={`#${s.id}`}
                 aria-current={on ? 'true' : undefined}
-                className={`relative block px-3 py-3 font-mono text-[11px] uppercase tracking-[0.18em] ${on ? 'text-fg' : 'text-smoke'}`}
+                className={`relative block px-3 py-3 font-mono text-[13px] uppercase tracking-[0.06em] ${on ? 'text-fg' : 'text-smoke'}`}
               >
                 {s.label}
                 {on && (
@@ -170,7 +170,6 @@ export function MobileNav({ active }: { active: string }) {
           );
         })}
       </ul>
-      <ThemeToggle className="mr-3" />
       </div>
     </nav>
   );

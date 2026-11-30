@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { awards, certifications, cvSkills, experience, education, profile, thesis } from '../data/profile';
 
 function Heading({ children }: { children: ReactNode }) {
-  return <h2 className="label border-b border-hairline pb-2 text-fg print:border-neutral-300">{children}</h2>;
+  return <h2 className="label font-bold border-b border-hairline pb-2 text-fg print:border-neutral-300">{children}</h2>;
 }
 
 function Row({ title, dates, org }: { title: ReactNode; dates?: string; org?: string }) {

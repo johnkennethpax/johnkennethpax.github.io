@@ -5,9 +5,9 @@ import { Section } from '../components/Section';
 
 export function About() {
   return (
-    <Section id="about" index="01" title="About">
+    <Section id="about" title="About">
       <BlurFade>
-        <p className="text-lg leading-relaxed text-ash">{about.text}</p>
+        <p className="text-lg leading-relaxed text-fg">{about.text}</p>
       </BlurFade>
       <dl className="mt-8 grid grid-cols-2 gap-3 xl:grid-cols-4">
         {about.facts.map((f, i) => (
@@ -18,7 +18,7 @@ export function About() {
         ))}
       </dl>
 
-      <h3 className="label mt-12">Education</h3>
+      <h3 className="subhead mt-12">Education</h3>
       <ul className="mt-4 space-y-3">
         {education.map((e, i) => (
           <BlurFade as="li" key={e.title} delay={i * 0.05}>
