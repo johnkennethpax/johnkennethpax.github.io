@@ -1,6 +1,6 @@
 // Builds the three shareable copies of the portfolio from the built site (dist/) and src/data/profile.ts:
 //   John-Kenneth-Paco-Portfolio.html  one self-contained file (CSS and images inlined, no JavaScript)
-//   John-Kenneth-Paco-Portfolio.pdf   A4, the portfolio page as it looks on screen
+//   John-Kenneth-Paco-Portfolio.pdf   A4, the portfolio page as it looks on screen, then the thesis case study
 //   John-Kenneth-Paco-Slides.pdf      16:9 slides made from the same content
 // Usage: npm run build && npm run exports [-- <output dir>]   (default: exports/; needs Playwright with Chromium)
 import { createServer } from 'node:http';
@@ -57,7 +57,9 @@ html = html
   .replace(/\s(srcset|sizes)="[^"]*"/g, '')
   .replace(/<details /g, '<details open ')
   // Resume PDFs are not bundled into the copies, so their links point at the live site.
-  .replace(/href="\/([^"/]+\.pdf)"/g, `href="${site}/$1"`);
+  .replace(/href="\/([^"/]+\.pdf)"/g, `href="${site}/$1"`)
+  // Project case studies live on their own pages, so the cards link to the live site.
+  .replace(/href="\/projects\//g, `href="${site}/projects/`);
 for (const src of [...new Set([...html.matchAll(/(?:src|href)="(\/(?:img|brand)\/[^"]+|\/favicon\.[a-z]+[^"]*)"/g)].map((x) => x[1]))]) {
   html = html.split(`"${src}"`).join(`"${await dataUri(src)}"`);
 }
@@ -85,8 +87,34 @@ await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { 
 await page.evaluate((site) => document.querySelectorAll('a[href$=".pdf"]').forEach((a) => {
   if (a.getAttribute('href').startsWith('/')) a.href = site + a.getAttribute('href');
 }), site);
+// The thesis case study (its own page on the site) is appended to the A4 PDF after the portfolio,
+// so the PDF keeps the full engineering details: metrics, pipeline, hardware and build log.
+const casePage = await ctx.newPage();
+await casePage.goto(`${base}/projects/${thesis.slug}.html`, { waitUntil: 'networkidle' });
+const caseStudy = await casePage.evaluate(() => ({
+  html: document.querySelector('main article')?.outerHTML ?? '',
+  css: [...document.querySelectorAll('link[rel="stylesheet"][href^="/assets/"]')].map((l) => l.getAttribute('href')),
+}));
+await casePage.close();
+await page.evaluate(({ html, css, slug }) => {
+  for (const href of css) {
+    if (document.querySelector(`link[href="${href}"]`)) continue;
+    const l = document.createElement('link');
+    l.rel = 'stylesheet';
+    l.href = href;
+    document.head.append(l);
+  }
+  const wrap = document.createElement('section');
+  wrap.id = 'case-study';
+  wrap.style.breakBefore = 'page';
+  wrap.innerHTML = `<p class="label" style="margin-bottom:1rem">Case study: johnkennethpax.github.io/projects/${slug}.html</p>${html}`;
+  document.querySelector('#content footer')?.before(wrap);
+  document.querySelectorAll('img[loading="lazy"]').forEach((i) => { i.loading = 'eager'; });
+}, { ...caseStudy, slug: thesis.slug });
+await page.waitForLoadState('networkidle');
+await page.evaluate(() => Promise.all([...document.images].map((i) => (i.complete ? null : new Promise((r) => { i.onload = i.onerror = r; })))));
 const pipelineSvg = await page.evaluate(() => {
-  const svgs = [...document.querySelectorAll('#projects svg')].filter((s) => s.getBoundingClientRect().width > 300);
+  const svgs = [...document.querySelectorAll('#case-study svg')].filter((s) => s.getBoundingClientRect().width > 300);
   const svg = svgs[0];
   if (!svg) return '';
   // The diagram is styled by the site's CSS, so copy the computed paint onto a clone for the slide.

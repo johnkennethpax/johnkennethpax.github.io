@@ -60,20 +60,26 @@ export const education: Entry[] = [
 ];
 
 // Power-systems coursework shown as compact project cards (Power Systems & Safety track).
-export const coursework: { title: string; course: string; detail: string; tags: string[] }[] = [
+export const coursework: { slug: string; title: string; course: string; format: string; detail: string; tags: string[] }[] = [
   {
+    slug: 'distributed-generation',
+    format: 'IEEE-format technical report',
     title: 'Distributed Generation Report',
     course: 'Electrical Power Systems Quality',
     detail: 'IEEE-format technical report on distributed generation.',
     tags: ['Power quality', 'Distributed generation', 'IEEE format'],
   },
   {
+    slug: 'powerworld-experiments',
+    format: 'Lab exercises',
     title: 'PowerWorld Simulator Experiments',
     course: 'Power Systems Analysis Lab',
     detail: 'Power system analysis exercises carried out in PowerWorld Simulator.',
     tags: ['PowerWorld', 'Power systems analysis'],
   },
   {
+    slug: 'diesel-power-station',
+    format: 'Group report',
     title: 'Diesel Power Station Schematic Arrangement',
     course: 'Group report',
     detail: 'Group report on the schematic arrangement of a diesel power station.',
@@ -82,7 +88,35 @@ export const coursework: { title: string; course: string; detail: string; tags: 
 ];
 
 export const thesis = {
+  slug: 'acoustic-logging',
   track: 'embedded' as Track,
+  dates: '2026 – Present',
+  // Compact home-page card: what it does and the one measured result, in about 40 words.
+  cardSummary:
+    'A battery-powered RP2040 node that hears 2-stroke chainsaws, classifies the sound on the device, and sends a LoRa alert without cellular or internet service. Its int8 CNN scored 98.99% on held-out test clips; field testing is next.',
+  cardTags: ['RP2040', '923 MHz LoRa P2P', 'TinyML', 'Edge Impulse'],
+  // "What I Did" on the case-study page. Restates facts from this file and the thesis README only.
+  work: [
+    {
+      title: 'Hardware design',
+      text: "Built both nodes around the Raspberry Pi Pico. An 18650 cell charged by a TP4056 feeds VSYS through a 1N4007 diode, the MAX4466 microphone feeds GP26 (ADC0), and the SX1276 LoRa module connects over SPI (GP16 to GP19) with DIO0 and RST on GP20 and GP21. Schematics for both nodes are drawn in EasyEDA.",
+    },
+    {
+      title: 'Firmware and on-device ML',
+      text: 'Deployed an Edge Impulse int8 CNN on MFE features of 16 kHz audio that labels each 1 s window as chainsaw, noise, or unknown. The node gives a new result every 250 ms and sends an alert only after two chainsaw scores of 0.80 or more in a row, followed by a 5 s cooldown.',
+    },
+    {
+      title: 'System integration',
+      text: 'Built the LoRa point-to-point alert link (SX1276, 923 MHz, SF9) to a second Pico that acts as the base station, plus a browser dashboard that reads it over Web Serial and shows alerts and heartbeats (AI-assisted development).',
+    },
+    {
+      title: 'Testing so far',
+      text: 'The model scored 98.99% on held-out clips from the training sessions, and both nodes have been bench-tested. Rain caused false alerts on the transmitter, so rain audio is being recorded through the node for retraining. Field accuracy, range, and current draw are not measured yet.',
+    },
+  ],
+  // Two-sentence lead on the case-study page.
+  lead:
+    'A battery-powered Raspberry Pi Pico (RP2040) sensor node listens for 2-stroke chainsaws, classifies the sound on the device, and sends an alert over LoRa without cellular or internet service. The int8 model scored 98.99% on held-out test clips; field validation is in progress.',
   // High-contrast callouts on the card. Verified design facts only (no unmeasured performance numbers).
   callouts: ['923 MHz LoRa P2P', 'int8 CNN · 3 classes', '16 kHz on-device audio', '18650 off-grid power'],
   // System-level reasoning behind the design. Performance has not been measured yet.
@@ -244,3 +278,7 @@ export const sections = [
   { id: 'skills', label: 'Skills' },
   { id: 'credentials', label: 'Credentials' },
 ] as const;
+
+/** Every project with its own case-study page at /projects/<slug>.html. */
+export const projectSlugs = [thesis.slug, ...coursework.map((c) => c.slug)];
+export const projectHref = (slug: string) => `/projects/${slug}.html`;
