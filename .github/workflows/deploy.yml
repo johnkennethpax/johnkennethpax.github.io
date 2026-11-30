@@ -3,6 +3,11 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # Redeploy after the resume PDF is rebuilt, since its bot commit does not trigger a push run.
+  workflow_run:
+    workflows: [Build resume PDF]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
