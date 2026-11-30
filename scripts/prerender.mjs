@@ -5,11 +5,12 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const dist = fileURLToPath(new URL('../dist/', import.meta.url));
 const ssrDir = fileURLToPath(new URL('../dist-ssr/', import.meta.url));
-const { renderPortfolio, renderResume } = await import(pathToFileURL(`${ssrDir}entry-server.js`).href);
+const { renderPortfolio, renderResume, renderProject, projectSlugs } = await import(pathToFileURL(`${ssrDir}entry-server.js`).href);
 
 for (const [file, render] of [
   ['index.html', renderPortfolio],
   ['resume/index.html', renderResume],
+  ...projectSlugs.map((slug) => [`projects/${slug}.html`, () => renderProject(slug)]),
 ]) {
   const path = `${dist}${file}`;
   const html = await readFile(path, 'utf8');

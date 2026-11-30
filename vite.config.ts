@@ -37,6 +37,12 @@ export default defineConfig(({ isSsrBuild }) => ({
           input: {
             main: resolve(import.meta.dirname, 'index.html'),
             resume: resolve(import.meta.dirname, 'resume/index.html'),
+            // One case-study page per project: projects/<slug>.html
+            ...Object.fromEntries(
+              readdirSync(resolve(import.meta.dirname, 'projects'))
+                .filter((f) => f.endsWith('.html'))
+                .map((f) => [`project-${f.replace(/\.html$/, '')}`, resolve(import.meta.dirname, 'projects', f)]),
+            ),
           },
         },
       },
