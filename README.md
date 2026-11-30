@@ -28,6 +28,16 @@ After changing CV content, regenerate the downloadable PDF (needs Playwright wit
 npm run build && npm run cv:pdf   # writes public/John-Kenneth-Paco-CV.pdf
 ```
 
+## Resume (LaTeX)
+
+The formal resume lives in [`resume-latex/`](resume-latex/) (moved here from the old `resume` repo, history kept).
+Edit `resume-latex/src/resume.tex`; on push, `.github/workflows/resume-pdf.yml` rebuilds both PDFs
+(with and without photo) into `resume-latex/dist/` and commits them, then the site redeploys.
+The site build publishes them at `/John_Kenneth_Paco_Resume.pdf` and `/John_Kenneth_Paco_Resume_Photo.pdf`,
+and the **Download CV** button links to the first one.
+
+`public/John-Kenneth-Paco-CV.pdf` (made by `npm run cv:pdf` from the `/resume/` page) is kept so old links still work.
+
 ## Shareable copies (HTML file, A4 PDF, slides PDF)
 
 The site is the only source. To make the three files people can download or present from:

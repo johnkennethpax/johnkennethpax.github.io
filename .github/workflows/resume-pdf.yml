@@ -1,11 +1,13 @@
 name: Build resume PDF
 
+# Rebuilds the LaTeX resume (resume-latex/) and commits the PDFs back to the branch.
+# On main, the "Deploy to GitHub Pages" workflow runs after this one so the new PDFs go live.
 on:
   push:
     paths:
-      - "src/**"
-      - "build.sh"
-      - ".github/workflows/build-pdf.yml"
+      - "resume-latex/src/**"
+      - "resume-latex/build.sh"
+      - ".github/workflows/resume-pdf.yml"
   workflow_dispatch:
 
 permissions:
@@ -26,25 +28,25 @@ jobs:
             texlive-fonts-recommended texlive-latex-extra latexmk
 
       - name: Build PDF
-        run: ./build.sh
+        run: ./resume-latex/build.sh
 
       - name: Upload PDF artifact
         uses: actions/upload-artifact@v4
         with:
           name: John_Kenneth_Paco_Resume
-          path: dist/*.pdf
+          path: resume-latex/dist/*.pdf
 
       - name: Commit PDF to branch
         # Skip when the push already included updated PDFs (e.g. built locally).
         run: |
           BEFORE="${{ github.event.before }}"
           if [ -n "$BEFORE" ] && git cat-file -e "$BEFORE" 2>/dev/null \
-             && git diff --name-only "$BEFORE" "${{ github.sha }}" | grep -q '^dist/.*\.pdf$'; then
+             && git diff --name-only "$BEFORE" "${{ github.sha }}" | grep -q '^resume-latex/dist/.*\.pdf$'; then
             echo "PDF already updated in this push; nothing to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add dist/*.pdf
+          git add resume-latex/dist/*.pdf
           git diff --cached --quiet || git commit -m "Build resume PDF [skip ci]"
           git push

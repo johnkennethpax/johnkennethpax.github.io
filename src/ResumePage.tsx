@@ -11,12 +11,12 @@ export function ResumePage() {
           <a href="/" className="inline-flex items-center gap-2 text-sm text-ash hover:text-fg">
             <ArrowLeft size={16} aria-hidden="true" /> Portfolio
           </a>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center justify-end gap-2">
             <ThemeToggle />
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-2 rounded-lg border border-hairline px-3 py-2 text-sm text-ash transition-colors hover:border-strong hover:text-fg"
+              className="hidden items-center sm:inline-flex gap-2 rounded-lg border border-hairline px-3 py-2 text-sm text-ash transition-colors hover:border-strong hover:text-fg"
             >
               <Printer size={16} aria-hidden="true" /> Print
             </button>
@@ -26,6 +26,13 @@ export function ResumePage() {
               className="inline-flex items-center gap-2 rounded-lg border border-fg bg-fg px-3 py-2 text-sm font-bold text-ink transition-colors hover:bg-ink hover:text-fg"
             >
               <Download size={16} aria-hidden="true" /> PDF
+            </a>
+            <a
+              href={profile.cvPdfPhoto}
+              download
+              className="inline-flex items-center gap-2 rounded-lg border border-hairline px-3 py-2 text-sm text-ash transition-colors hover:border-strong hover:text-fg"
+            >
+              With photo
             </a>
           </div>
         </div>

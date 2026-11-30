@@ -15,14 +15,13 @@ const copyBtn =
 
 export function DownloadCv({ className = '' }: { className?: string }) {
   return (
-    <button
-      type="button"
-      onClick={() => window.print()}
-      title="Opens the print dialog with the A4 CV; choose Save as PDF"
+    <a
+      href={profile.cvPdf}
+      download
       className={`inline-flex h-10 items-center gap-2 rounded-lg border border-fg bg-fg px-3.5 text-sm font-bold text-ink transition-colors duration-200 hover:bg-ink hover:text-fg ${className}`}
     >
-      <FileDown size={16} aria-hidden="true" /> Print / Save A4 PDF
-    </button>
+      <FileDown size={16} aria-hidden="true" /> Download CV
+    </a>
   );
 }
 
