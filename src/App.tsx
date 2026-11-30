@@ -8,9 +8,6 @@ import { LightboxProvider } from './components/Lightbox';
 import { IntroProvider, useIntro } from './components/Intro';
 import { CvDocument } from './components/CvDocument';
 import { ScrollProgress } from './components/ScrollProgress';
-import { InspectorProvider } from './components/Inspector';
-import { DotField } from './components/DotField';
-import { ShortcutHint } from './components/ShortcutHint';
 import { About } from './sections/About';
 import { Projects } from './sections/Projects';
 import { Experience } from './sections/Experience';
@@ -47,8 +44,7 @@ function Portfolio() {
         Skip to content
       </a>
       {/* Screen: the portfolio. Print (Ctrl+P or Download CV): the CV document on white paper. */}
-      <DotField />
-      <div className="page-layer print:hidden">
+      <div className="print:hidden">
         <ScrollProgress />
         <MobileNav active={active} />
         <div className="mx-auto max-w-screen-xl px-4 sm:px-8 lg:flex lg:gap-12 lg:px-12 xl:gap-20">
@@ -71,7 +67,6 @@ function Portfolio() {
           </main>
         </div>
       </div>
-      <ShortcutHint />
       <div className="hidden print:block">
         <CvDocument />
       </div>
@@ -84,9 +79,7 @@ export default function App() {
     <MotionConfig reducedMotion="user">
       <IntroProvider>
         <LightboxProvider>
-          <InspectorProvider>
-            <Portfolio />
-          </InspectorProvider>
+          <Portfolio />
         </LightboxProvider>
       </IntroProvider>
     </MotionConfig>
