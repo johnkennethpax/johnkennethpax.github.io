@@ -8,7 +8,7 @@ import { Section } from '../components/Section';
 import { SpotlightCard } from '../components/SpotlightCard';
 import { ZoomImage } from '../components/Lightbox';
 
-const H4 = ({ children }: { children: string }) => <h4 className="label text-fg">{children}</h4>;
+const H4 = ({ children }: { children: string }) => <h4 className="text-base font-bold text-fg">{children}</h4>;
 
 function ThesisCard() {
   return (
@@ -27,7 +27,7 @@ function ThesisCard() {
       />
       <div className="p-6 sm:p-8">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="rounded-full border border-fg px-2.5 font-mono text-[10px] uppercase leading-5 tracking-widest text-fg">
+          <span className="rounded-full border border-fg px-2.5 font-mono text-xs uppercase leading-6 tracking-wider text-fg">
             {thesis.status}
           </span>
           <span className="meta">{thesis.role}</span>
@@ -35,7 +35,7 @@ function ThesisCard() {
         <p className="label mt-5 text-fg">{thesis.systemName}</p>
         <h3 className="mt-2 text-2xl font-bold leading-snug tracking-tight text-fg">{thesis.title}</h3>
         <p className="mt-1 text-sm text-smoke">{thesis.subtitle}</p>
-        <p className="mt-4 leading-relaxed text-ash">{thesis.summary}</p>
+        <p className="mt-4 leading-relaxed text-fg">{thesis.summary}</p>
         <ul className="mt-5 flex flex-wrap gap-2" aria-label="Key specifications">
           {thesis.callouts.map((c) => (
             <li key={c} className="callout">{c}</li>
@@ -43,18 +43,18 @@ function ThesisCard() {
         </ul>
 
         <div className="mt-6 overflow-hidden rounded-xl border border-hairline">
-          <table className="w-full border-collapse text-left font-mono text-[12px]">
-            <caption className="border-b border-hairline bg-raised px-3 py-2 text-left label">Engineering metrics</caption>
+          <table className="w-full border-collapse text-left font-mono text-sm">
+            <caption className="border-b border-hairline bg-raised px-3 py-2.5 text-left text-base font-bold text-fg">Engineering metrics</caption>
             <thead className="sr-only">
               <tr><th scope="col">Parameter</th><th scope="col">Value</th><th scope="col">Basis</th></tr>
             </thead>
             <tbody>
               {thesis.metrics.map((m) => (
-                <tr key={m.label} className="border-b border-hairline last:border-0">
-                  <th scope="row" className="px-3 py-2 font-normal text-smoke">{m.label}</th>
-                  <td className="px-3 py-2 text-fg">{m.value}</td>
-                  <td className="px-3 py-2 text-right">
-                    <span className={`rounded-full border px-2 py-0.5 text-[10px] uppercase tracking-wider ${m.basis === 'measured' ? 'border-fg text-fg' : m.basis === 'pending' ? 'border-dashed border-strong text-smoke' : 'border-hairline text-smoke'}`}>
+                <tr key={m.label} className="grid grid-cols-[1fr_auto] items-center border-b border-hairline last:border-0 sm:table-row">
+                  <th scope="row" className="order-1 px-3 pt-2.5 font-normal text-smoke sm:py-2">{m.label}</th>
+                  <td className="order-3 col-span-2 px-3 pb-2.5 pt-1 text-fg sm:py-2">{m.value}</td>
+                  <td className="order-2 px-3 pt-2.5 text-right sm:py-2">
+                    <span className={`rounded-full border px-2 py-0.5 text-xs uppercase tracking-wide ${m.basis === 'measured' ? 'border-fg text-fg' : m.basis === 'pending' ? 'border-dashed border-strong text-smoke' : 'border-hairline text-smoke'}`}>
                       {m.basis}
                     </span>
                   </td>
@@ -75,7 +75,7 @@ function ThesisCard() {
         </div>
 
         <div className="mt-8">
-          <h4 className="label text-fg">Design decisions</h4>
+          <h4 className="subhead">Design decisions</h4>
           <dl className="mt-3 grid gap-3 sm:grid-cols-2">
             {thesis.decisions.map((d) => (
               <div key={d.title} className="rounded-xl border border-hairline bg-ink p-4">
@@ -87,7 +87,7 @@ function ThesisCard() {
         </div>
 
         <details className="group/details mt-8 border-t border-hairline pt-6">
-          <summary className="group inline-flex items-center gap-2 text-sm font-bold text-fg">
+          <summary className="group inline-flex min-h-11 items-center gap-2 text-base font-bold text-fg">
             <ChevronRight size={16} aria-hidden="true" className="transition-transform duration-300 group-open/details:rotate-90" />
             Engineering details
             <span aria-hidden="true" className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
@@ -179,7 +179,7 @@ function CourseworkCard({ item }: { item: (typeof coursework)[number] }) {
     <SpotlightCard className="h-full">
       <div className="p-6">
         <div className="flex flex-wrap items-center gap-3">
-          <span className="rounded-full border border-hairline px-2.5 font-mono text-[10px] uppercase leading-5 tracking-widest text-ash">Coursework</span>
+          <span className="rounded-full border border-hairline px-2.5 font-mono text-xs uppercase leading-6 tracking-wider text-ash">Coursework</span>
           <span className="meta">{item.course}</span>
         </div>
         <h3 className="mt-3 text-lg font-bold leading-snug text-fg">{item.title}</h3>
@@ -200,7 +200,7 @@ export function Projects() {
   const count = (id: 'all' | Track) => (id === 'all' ? 1 + coursework.length : id === thesis.track ? 1 : coursework.length);
 
   return (
-    <Section id="projects" index="02" title="Featured Projects">
+    <Section id="projects" title="Featured Projects">
       <div role="group" aria-label="Filter projects by track" className="no-print -mt-2 mb-6 flex flex-wrap gap-2">
         {tracks.map((t) => {
           const on = filter === t.id;
@@ -210,11 +210,11 @@ export function Projects() {
               type="button"
               aria-pressed={on}
               onClick={() => setFilter(t.id)}
-              className={`rounded-full border px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors duration-200 ${
-                on ? 'border-accent bg-accent/10 text-accent' : 'border-hairline text-smoke hover:border-strong hover:text-fg'
+              className={`inline-flex min-h-10 items-center rounded-full border px-3.5 font-mono text-[13px] uppercase tracking-[0.06em] transition-colors duration-200 ${
+                on ? 'border-fg bg-fg text-ink' : 'border-hairline text-smoke hover:border-strong hover:text-fg'
               }`}
             >
-              {t.label} <span className="opacity-60">{count(t.id)}</span>
+              {t.label} <span className="ml-1.5 opacity-70">{count(t.id)}</span>
             </button>
           );
         })}

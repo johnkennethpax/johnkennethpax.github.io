@@ -4,10 +4,10 @@ export function EntryCard({ entry }: { entry: Entry }) {
   return (
     <div className="card card-hover p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h3 className="font-bold text-fg">
+        <h3 className="text-lg font-bold text-fg">
           {entry.title}
           {entry.badge && (
-            <span className="ml-2 inline-block rounded-full border border-fg px-2 align-middle font-mono text-[10px] uppercase leading-5 tracking-widest text-fg">
+            <span className="ml-2 inline-block rounded-full border border-fg px-2 align-middle font-mono text-xs uppercase leading-6 tracking-wider text-fg">
               {entry.badge}
             </span>
           )}
@@ -23,7 +23,7 @@ export function EntryCard({ entry }: { entry: Entry }) {
         </ul>
       )}
       {entry.bullets && (
-        <ul className="dash-list mt-4 space-y-2 text-[15px] leading-relaxed text-ash">
+        <ul className="dash-list mt-4 space-y-2 text-base leading-relaxed text-fg">
           {entry.bullets.map((b) => (
             <li key={b}>{b}</li>
           ))}
