@@ -9,11 +9,11 @@ export function About() {
       <BlurFade>
         <p className="text-lg leading-relaxed text-fg">{about.text}</p>
       </BlurFade>
-      <dl className="mt-8 grid grid-cols-2 gap-3 xl:grid-cols-4">
+      <dl className="mt-8 grid grid-cols-2 gap-3">
         {about.facts.map((f, i) => (
           <BlurFade key={f.label} delay={i * 0.05} className="card card-hover p-4">
             <dt className="meta">{f.label}</dt>
-            <dd className="mt-1 font-mono text-sm text-fg">{f.value}</dd>
+            <dd className="mt-1 text-base font-medium text-fg">{f.value}</dd>
           </BlurFade>
         ))}
       </dl>

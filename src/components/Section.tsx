@@ -9,7 +9,7 @@ interface SectionProps {
 
 export function Section({ id, title, children }: SectionProps) {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="pt-20 first:pt-0 lg:pt-28 lg:first:pt-0">
+    <section id={id} aria-labelledby={`${id}-title`} className="pt-16 first:pt-0 lg:pt-24 lg:first:pt-0">
       <BlurFade>
         <h2 id={`${id}-title`} className="border-b border-hairline pb-3 text-2xl font-bold tracking-tight text-fg sm:text-[28px] sm:leading-tight">
           {title}

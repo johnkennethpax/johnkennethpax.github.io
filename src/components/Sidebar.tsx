@@ -29,8 +29,7 @@ export function AvailabilityBadge() {
   return (
     <span className="inline-flex items-center gap-2 rounded-full border border-hairline px-3 py-1.5 font-mono text-xs uppercase tracking-[0.08em] text-fg">
       <span className="relative flex h-2 w-2" aria-hidden="true">
-        <span className="absolute inline-flex h-full w-full rounded-full bg-accent opacity-60 motion-safe:animate-ping" />
-        <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+        <span className="relative inline-flex h-2 w-2 rounded-full bg-fg" />
       </span>
       {profile.availability}
     </span>
@@ -55,7 +54,7 @@ export function SocialLinks() {
 
 export function Sidebar({ active }: { active: string }) {
   return (
-    <header className={`pt-8 lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[42%] lg:flex-col lg:justify-center-safe lg:gap-6 lg:overflow-y-auto lg:py-12 lg:[@media(min-height:1000px)]:py-16 lg:[@media(max-height:880px)]:py-8 print:static print:block print:h-auto print:w-full print:overflow-visible print:py-0`}>
+    <header className={`pt-8 lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-[42%] lg:flex-col lg:justify-start lg:gap-6 lg:overflow-y-auto lg:pt-[4.5rem] lg:pb-12 print:static print:block print:h-auto print:w-full print:overflow-visible print:py-0`}>
       <div>
         <div className="no-print relative z-10 -mb-10 flex items-center justify-end gap-3 lg:mb-0 lg:justify-between">
           <a href="#about" className="hidden min-w-0 items-center gap-2.5 font-mono text-xs uppercase tracking-[0.06em] text-ash hover:text-fg lg:inline-flex">
@@ -74,18 +73,18 @@ export function Sidebar({ active }: { active: string }) {
         <TextReveal
           as="h1"
           text={profile.name}
-          className={`mt-6 text-[2.2rem] font-black leading-[1.05] tracking-tight text-fg sm:text-5xl lg:[@media(max-height:880px)]:mt-4 lg:[@media(max-height:880px)]:text-4xl lg:max-xl:[@media(max-height:880px)]:text-3xl`}
+          className={`mt-6 text-[2.2rem] font-black leading-[1.05] tracking-tight text-fg sm:text-5xl lg:text-[clamp(2.25rem,2.9vw,2.625rem)] lg:[@media(max-height:880px)]:mt-4 lg:[@media(max-height:880px)]:text-4xl lg:max-xl:[@media(max-height:880px)]:text-3xl`}
         />
         <TextReveal
           text={profile.headline}
           delay={0.35}
           stagger={0.04}
-          className="mt-4 font-mono text-[13px] text-fg"
+          className="mt-4 text-base font-medium text-fg"
         />
         <div className="mt-3">
           <AvailabilityBadge />
         </div>
-        <p className={`mt-5 max-w-sm leading-relaxed text-fg lg:max-xl:text-sm lg:[@media(max-height:880px)]:mt-3 lg:[@media(max-height:880px)]:text-[15px] lg:max-xl:[@media(max-height:880px)]:text-sm`}>{profile.summary.join(' ')}</p>
+        <p className={`mt-5 max-w-xl leading-relaxed lg:max-w-sm text-fg lg:max-xl:text-sm lg:[@media(max-height:880px)]:mt-3 lg:[@media(max-height:880px)]:text-[15px] lg:max-xl:[@media(max-height:880px)]:text-sm`}>{profile.summary.join(' ')}</p>
 
         <div className="no-print mt-6 flex flex-wrap items-center gap-2 lg:[@media(max-height:880px)]:mt-4">
           <DownloadCv />
