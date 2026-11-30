@@ -59,10 +59,10 @@
   html { background: var(--bg); -webkit-text-size-adjust: 100%; }
   body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
   ::selection { background: var(--ink); color: var(--bg); }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
 
   /* Slim, theme-matched scrollbars (page, sticky sidebar, mobile nav). */
-  * { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; outline-color: var(--accent); }
+  * { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; outline-color: var(--ink); }
   ::-webkit-scrollbar { width: 8px; height: 8px; }
   ::-webkit-scrollbar-track { background: transparent; }
   ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 9999px; border: 2px solid var(--bg); }
@@ -90,7 +90,7 @@
   /* Project visuals keep their true colors; only a slight zoom on hover. */
   .zoom-img { transition: transform 300ms ease-out; }
   /* High-contrast metric callout. */
-  .callout { @apply inline-flex items-center rounded-md bg-fg px-2 py-1 font-mono text-[13px] font-medium leading-5 text-ink; }
+  .callout { @apply inline-flex items-center rounded-md border border-strong bg-raised px-2 py-1 font-mono text-[13px] font-semibold leading-5 text-fg; }
 }
 
 /* Spotlight card: soft radial light + border beam that follow the pointer (CSS vars set in JS). */
