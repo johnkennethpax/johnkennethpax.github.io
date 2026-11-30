@@ -1,6 +1,6 @@
 // "Junction JK" monogram on a 64x64 grid. The J and K share one stem, and the K's arms branch off
 // at a solder-dot junction, the way a schematic marks a connected node. The strokes follow the
-// Ken's copper (--logo): #C7743A on light, #E39A63 on dark, as in the logo kit.
+// Monochrome (--logo): black #09090B on light, white #EDEDEF on dark, as in the logo kit.
 export function Emblem({ className = 'h-7 w-7', title }: { className?: string; title?: string }) {
   return (
     <svg
