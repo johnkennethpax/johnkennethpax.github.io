@@ -15,7 +15,7 @@
   --flame: #09090b;
   --head: #a1a1aa;
   --accent: #d97706;
-  --logo: #c7743a;
+  --logo: #09090b;
   --spot: rgba(9, 9, 11, 0.05);
   --spot-edge: rgba(9, 9, 11, 0.55);
   color-scheme: light;
@@ -33,7 +33,7 @@
   --flame: #f5eedc;
   --head: #52525b;
   --accent: #f59e0b;
-  --logo: #e39a63;
+  --logo: #ededef;
   --spot: rgba(255, 255, 255, 0.08);
   --spot-edge: rgba(255, 255, 255, 0.9);
   color-scheme: dark;
