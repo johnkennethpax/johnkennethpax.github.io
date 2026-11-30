@@ -41,6 +41,7 @@ const dataUri = async (p) => {
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 // ---------- 1. Standalone HTML: the pre-rendered page with everything inlined ----------
+const site = 'https://johnkennethpax.github.io';
 let html = await readFile(join(root, 'index.html'), 'utf8');
 for (const m of [...html.matchAll(/<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/g)]) {
   let css = await readFile(join(root, m[1]), 'utf8');
@@ -54,7 +55,9 @@ html = html
   .replace(/<link rel="modulepreload"[^>]*>/g, '')
   .replace(/html\.kp-boot body \{ visibility: hidden; \}/, '')
   .replace(/\s(srcset|sizes)="[^"]*"/g, '')
-  .replace(/<details /g, '<details open ');
+  .replace(/<details /g, '<details open ')
+  // Resume PDFs are not bundled into the copies, so their links point at the live site.
+  .replace(/href="\/([^"/]+\.pdf)"/g, `href="${site}/$1"`);
 for (const src of [...new Set([...html.matchAll(/(?:src|href)="(\/(?:img|brand)\/[^"]+|\/favicon\.[a-z]+[^"]*)"/g)].map((x) => x[1]))]) {
   html = html.split(`"${src}"`).join(`"${await dataUri(src)}"`);
 }
@@ -77,6 +80,9 @@ const page = await ctx.newPage();
 await page.goto(`${base}/`, { waitUntil: 'networkidle' });
 await page.evaluate(() => document.fonts.ready);
 await page.evaluate(() => document.querySelectorAll('details').forEach((d) => { d.open = true; }));
+await page.evaluate((site) => document.querySelectorAll('a[href$=".pdf"]').forEach((a) => {
+  if (a.getAttribute('href').startsWith('/')) a.href = site + a.getAttribute('href');
+}), site);
 const pipelineSvg = await page.evaluate(() => {
   const svgs = [...document.querySelectorAll('#projects svg')].filter((s) => s.getBoundingClientRect().width > 300);
   const svg = svgs[0];
