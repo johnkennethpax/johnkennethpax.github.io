@@ -260,6 +260,7 @@ export const cvSkills: { label: string; items: string }[] = [
 ];
 
 export const certifications: Entry[] = [
+  { title: 'Electrical Installation and Maintenance (EIM) NC II', org: 'TESDA (In Progress)', dates: 'Expected Jan 2027' },
   { title: '40-Hour COSH Training with 2-Hour Training of Trainers (Safety Officer 2)', org: 'Serendipity MPC (DOLE-Accredited)', dates: 'Oct 2026' },
   { title: 'Procore Construction Management Professional Certificate', org: 'Procore Technologies', dates: 'Feb 2026' },
   { title: 'Become an Arduino Developer Learning Path', org: 'LinkedIn Learning', dates: 'Feb 2026' },
