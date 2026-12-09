@@ -242,24 +242,25 @@ export const experience: Entry[] = [
 ];
 
 export const skills: SkillGroup[] = [
-  { label: 'Electrical & Hardware', items: ['Circuit assembly', 'Wiring', 'Sensor interfacing', 'Troubleshooting', 'PEC'] },
-  { label: 'Embedded Systems', items: ['Arduino', 'RP2040', 'C++', 'I2C', 'SPI', 'UART', 'LoRa 923 MHz'] },
-  { label: 'Signal Processing & ML', items: ['MFE features', 'Edge Impulse', 'TinyML'] },
-  { label: 'Software & Tools', items: ['Python', 'Git', 'QGIS', 'LaTeX', 'Excel', 'Word'] },
+  { label: 'Electrical & Hardware', items: ['Wiring', 'Circuit assembly', 'Soldering', 'Troubleshooting', 'Multimeter', 'PEC'] },
+  { label: 'Embedded Systems', items: ['Arduino', 'Raspberry Pi Pico', 'C++', 'Sensor interfacing', 'LoRa'] },
+  { label: 'Machine Learning', items: ['Edge Impulse', 'TinyML'] },
+  { label: 'Software & Tools', items: ['Python', 'Git', 'Excel'] },
   { label: 'Safety', items: ['DOLE COSH SO2'] },
   { label: 'Creative', items: ['Canva', 'Publicity material design', 'Logo design'] },
 ];
 
 // Wording used on the CV page (kept identical to the resume PDF).
 export const cvSkills: { label: string; items: string }[] = [
-  { label: 'Electrical and Hardware', items: 'Circuit Assembly, Wiring, Sensor Interfacing, Troubleshooting' },
-  { label: 'Embedded Systems', items: 'Arduino, Raspberry Pi Pico (RP2040), C++, I2C, SPI, UART, LoRa' },
-  { label: 'Signal Processing and ML', items: 'Edge Impulse, TinyML (int8 CNN), MFE Audio Features' },
-  { label: 'Software and Tools', items: 'Python, Git, QGIS, LaTeX, Microsoft Excel, Microsoft Word' },
+  { label: 'Electrical and Hardware', items: 'Wiring, Circuit Assembly, Soldering, Troubleshooting, Multimeter' },
+  { label: 'Embedded Systems', items: 'Arduino, Raspberry Pi Pico, C++, Sensor Interfacing, LoRa' },
+  { label: 'Machine Learning', items: 'Edge Impulse, TinyML' },
+  { label: 'Software and Tools', items: 'Python, Git, Microsoft Excel' },
   { label: 'Safety', items: 'Construction Occupational Safety and Health (COSH) SO2' },
 ];
 
 export const certifications: Entry[] = [
+  { title: 'Electrical Installation and Maintenance (EIM) NC II', org: 'TESDA (In Progress)', dates: 'Expected Jan 2027' },
   { title: '40-Hour COSH Training with 2-Hour Training of Trainers (Safety Officer 2)', org: 'Serendipity MPC (DOLE-Accredited)', dates: 'Oct 2026' },
   { title: 'Procore Construction Management Professional Certificate', org: 'Procore Technologies', dates: 'Feb 2026' },
   { title: 'Become an Arduino Developer Learning Path', org: 'LinkedIn Learning', dates: 'Feb 2026' },
